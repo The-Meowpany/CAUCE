@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "cauce/drivers/ISensorDriver.h"
+#include "cauce/hal/IClock.h"
 #include "cauce/hal/II2cBus.h"
 
 namespace cauce::drivers {
@@ -17,7 +18,7 @@ class As3935Driver final : public ISensorDriver {
   // Distance code for "storm out of range" in the chip's estimator.
   static constexpr uint8_t kOutOfRange = 0x3F;
 
-  As3935Driver(hal::II2cBus& bus, const char* id, bool indoor,
+  As3935Driver(hal::II2cBus& bus, hal::IClock& clock, const char* id, bool indoor,
                uint8_t address = kDefaultAddress);
 
   bool begin() override;
@@ -38,6 +39,7 @@ class As3935Driver final : public ISensorDriver {
   bool readRegister(uint8_t reg, uint8_t& value);
 
   hal::II2cBus& bus_;
+  hal::IClock& clock_;
   uint8_t address_;
   bool indoor_;
   SensorMetadata metadata_{};

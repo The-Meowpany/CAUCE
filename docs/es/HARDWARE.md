@@ -61,6 +61,12 @@ Notas que cambian cómo se pueden leer los números:
 - **UV**: el LTR390 trabaja con ganancia 18 y 20 bits, donde su hoja de datos da 2300 cuentas
   por unidad de índice UV; el VEML6075 usa los coeficientes de Vishay para sensor al aire
   libre. Detrás de una ventana o difusor hay que reajustar cualquiera de los dos.
+- **Iluminancia**: el BH1750 trabaja con su tiempo de medición más corto, así llega a unos
+  121.000 lx en vez de saturar en 54.612 lx a pleno sol.
+- **microSD**: usar una placa de 3,3 V sin conversor de nivel. El conversor de los módulos comunes
+  sigue manejando MISO, que comparte con la radio.
+- **Viento y lluvia**: `node.example.conf` trae los valores publicados por Misol (2,4 km/h por
+  pulso por segundo, 0,3 mm por vuelco). Son un punto de partida; la co-localización los reemplaza.
 - **Rayos**: una descarga es una interrupción, contada en el loop (nunca en la ISR). Un
   intervalo sin descargas reporta 0 descargas y *ninguna* distancia; cero significaría "encima".
 - La **irradiancia** de un fotodiodo es relativa hasta ajustar su ganancia contra un

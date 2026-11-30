@@ -8,6 +8,9 @@ constexpr uint8_t kResetCommand = 0xB6;
 constexpr uint8_t kOversamplingX1 = 0x01;
 constexpr uint8_t kModeForced = 0x01;
 constexpr uint32_t kConversionTimeoutMs = 100;
+constexpr uint8_t kImUpdate = 0x01;
+constexpr uint32_t kStartupStepMs = 2;
+constexpr uint32_t kStartupTimeoutMs = 50;
 }  // namespace
 
 Bme280Driver::Bme280Driver(hal::II2cBus& bus, hal::IClock& clock, const char* id,
@@ -81,6 +84,20 @@ bool Bme280Driver::begin() {
   }
   const uint8_t reset = kResetCommand;
   bus_.writeRegisters(address_, static_cast<uint8_t>(Register::Reset), &reset, 1);
+  // The part copies its trimming constants out of NVM after a reset, and reading them before
+  // it finishes yields a plausible but wrong calibration.
+  uint8_t status = kImUpdate;
+  for (uint32_t waited = 0; waited < kStartupTimeoutMs && (status & kImUpdate) != 0;
+       waited += kStartupStepMs) {
+    clock_.sleepMs(kStartupStepMs);
+    if (!bus_.readRegisters(address_, static_cast<uint8_t>(Register::Status), &status, 1)) {
+      status = kImUpdate;
+    }
+  }
+  if ((status & kImUpdate) != 0) {
+    lastStatus_ = SensorStatus::BusError;
+    return false;
+  }
   if (!readTrimming()) {
     lastStatus_ = SensorStatus::BusError;
     return false;

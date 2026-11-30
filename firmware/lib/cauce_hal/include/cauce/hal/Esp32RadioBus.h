@@ -41,7 +41,7 @@ class Esp32SpiBus final : public ISpiBus {
  public:
   // `frequencyHz` is the clock the radio runs at. 1 MHz is the SX1276's own maximum in the
   // modes this driver uses, and going faster is a register read that returns noise.
-  explicit Esp32SpiBus(uint32_t frequencyHz = 1000000, SPIClass& spi = SPI);
+  explicit Esp32SpiBus(uint32_t frequencyHz, uint8_t csPin, SPIClass& spi = SPI);
 
   // Brings the peripheral up. Returns false if the host refused, which is what `SPI.begin`
   // reports and is worth checking: a node with no SPI peripheral still runs, just not a radio.
@@ -54,6 +54,7 @@ class Esp32SpiBus final : public ISpiBus {
  private:
   SPIClass& spi_;
   uint32_t frequencyHz_;
+  uint8_t csPin_;
   bool started_{false};
   // The transaction's frequency is set once per transaction rather than per byte. The Arduino
   // core's `SPISettings` does not latch a new one mid-transaction, and the SX1276 needs the

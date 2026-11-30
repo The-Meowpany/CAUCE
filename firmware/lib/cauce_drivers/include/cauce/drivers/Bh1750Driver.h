@@ -14,6 +14,10 @@ class Bh1750Driver final : public ISensorDriver {
  public:
   static constexpr uint8_t kDefaultAddress = 0x23;
   static constexpr uint8_t kAlternateAddress = 0x5C;
+  // Measurement time register. 31 is the shortest the part accepts and raises the range to
+  // about 121,000 lx.
+  static constexpr uint8_t kDefaultMeasurementTime = 69;
+  static constexpr uint8_t kMeasurementTime = 31;
 
   enum class Mode : uint8_t {
     HighResolution = 0x20,   // 1 lx,   ~120 ms

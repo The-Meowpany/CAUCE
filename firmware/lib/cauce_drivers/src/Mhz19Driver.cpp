@@ -10,6 +10,8 @@ constexpr uint8_t kStart = 0xFF;
 constexpr uint8_t kSensorNumber = 0x01;
 constexpr uint8_t kReadCo2 = 0x86;
 constexpr uint8_t kSetAbc = 0x79;
+constexpr uint8_t kStartAttempts = 5;
+constexpr uint32_t kStartRetryMs = 300;
 
 }  // namespace
 
@@ -54,7 +56,14 @@ bool Mhz19Driver::begin() {
   // The ABC command has no reply on the C revision, so its success is not checked here; the
   // first CO2 read below is what proves the sensor is on the line.
   transact(kSetAbc, abcOff, reply, false);
-  if (!transact(kReadCo2, nullptr, reply, true)) {
+  // Node and sensor power up together, and a sensor that has not booted yet looks the same as
+  // one that is not there.
+  bool answered = false;
+  for (uint8_t attempt = 0; attempt < kStartAttempts && !answered; ++attempt) {
+    if (attempt > 0) clock_.sleepMs(kStartRetryMs);
+    answered = transact(kReadCo2, nullptr, reply, true);
+  }
+  if (!answered) {
     lastStatus_ = SensorStatus::NotConnected;
     return false;
   }

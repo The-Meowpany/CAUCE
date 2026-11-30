@@ -58,6 +58,12 @@ Notes that change how the numbers may be read:
 - **UV**: the LTR390 runs at gain 18 and 20 bits, where its datasheet gives 2300 counts per UV
   index; the VEML6075 uses Vishay's open-air coefficients. Behind a window or diffuser either
   must be refitted.
+- **Illuminance**: the BH1750 runs at its shortest measurement time, so it reads to about
+  121,000 lx instead of saturating at 54,612 lx in full sun.
+- **microSD**: use a 3.3 V breakout without a level shifter. The shifter of the common modules
+  keeps driving MISO, which the radio shares.
+- **Wind and rain**: `node.example.conf` carries Misol's published figures (2.4 km/h per pulse
+  per second, 0.3 mm per tip). They are starting points; co-location replaces them.
 - **Lightning**: a strike is an interrupt, counted in the loop (never in the ISR). An interval
   with no strike reports a count of 0 and *no* distance - zero would mean "overhead".
 - **Irradiance** from a photodiode is relative until its gain is fitted against a pyranometer.

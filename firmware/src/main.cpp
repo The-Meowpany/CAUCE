@@ -106,6 +106,7 @@ static constexpr uint8_t SOIL_POTENTIAL_ADC_PIN = 33;
 // microSD chip select on the shared VSPI bus. GPIO15 is a strapping pin, but it only selects
 // boot-log output and is sampled high, which is also the idle level of a chip select.
 static constexpr uint8_t SD_CS_PIN = 15;
+static constexpr uint8_t LORA_NSS_PIN = 5;
 static constexpr uint32_t SD_SPI_HZ = 4000000;
 #endif
 
@@ -144,11 +145,16 @@ class Esp32PulseSource final : public cauce::drivers::IPulseSource {
     sink_ = sink;
   }
   void onEdge() {
-    if (sink_) sink_->addPulse(micros() / 1000u);
+    // A reed switch bounces for a millisecond or two; 4 ms still passes 250 pulses a second.
+    const uint32_t nowUs = micros();
+    if (nowUs - lastEdgeUs_ < 4000u) return;
+    lastEdgeUs_ = nowUs;
+    if (sink_) sink_->addPulse(nowUs / 1000u);
   }
 
  private:
   cauce::drivers::WindPulseAccumulator* sink_{nullptr};
+  uint32_t lastEdgeUs_{0};
 };
 static Esp32PulseSource g_esp32PulseSource{};
 static void IRAM_ATTR onAnemometerEdge() { g_esp32PulseSource.onEdge(); }
@@ -553,6 +559,12 @@ void setup() {
     }
 #ifdef ARDUINO
     const cauce::NodeConfig& sensors = g_configManager->current();
+    // The radio and the card share one bus, and whichever starts first must not find the other
+    // one selected.
+    digitalWrite(LORA_NSS_PIN, HIGH);
+    pinMode(LORA_NSS_PIN, OUTPUT);
+    digitalWrite(SD_CS_PIN, HIGH);
+    pinMode(SD_CS_PIN, OUTPUT);
     // Registers a probe only when it answers, the same rule as the optional sensors above.
     auto addIfPresent = [](cauce::drivers::ISensorDriver* driver) -> bool {
       if (driver->begin()) {
@@ -622,7 +634,8 @@ void setup() {
       }
     }
     if (sensors.lightningEnabled) {
-      g_lightning = new cauce::drivers::As3935Driver(*g_bus, "AS3935-1", sensors.lightningIndoor);
+      g_lightning = new cauce::drivers::As3935Driver(*g_bus, g_clock, "AS3935-1",
+                                                     sensors.lightningIndoor);
       if (addIfPresent(g_lightning)) {
         pinMode(LIGHTNING_IRQ_PIN, INPUT);
         attachInterrupt(digitalPinToInterrupt(LIGHTNING_IRQ_PIN), onLightningIrq, RISING);
@@ -805,7 +818,7 @@ void setup() {
     // nothing and reads back noise - and putting the only correct set in one place beats
     // offering a configurable one nobody knows the values for.
     if (config.loraEnabled) {
-      g_loraSpi = new cauce::hal::Esp32SpiBus(1000000);
+      g_loraSpi = new cauce::hal::Esp32SpiBus(1000000, LORA_NSS_PIN);
       g_loraControl = new cauce::hal::Esp32RadioControl();
       const bool spiUp = g_loraSpi->begin();
       // SCK=18, MISO=19, MOSI=23; NSS=5, RESET=14, DIO0=26. No BUSY (an SX126x signal) and

@@ -33,7 +33,7 @@ constexpr uint32_t kSerialBaud = 115200;
 // network, so the bridge says it is alive at this interval.
 constexpr uint32_t kHeartbeatMs = 60000;
 
-cauce::hal::Esp32SpiBus g_spi(1000000);
+cauce::hal::Esp32SpiBus g_spi(1000000, /*csPin=*/5);
 cauce::hal::Esp32RadioControl g_control;
 // Same pins as the node: SCK 18, MISO 19, MOSI 23, NSS 5, RESET 14, DIO0 26.
 cauce::hal::Sx1276Radio g_radio(g_spi, g_control, /*resetPin=*/14, /*dio0Pin=*/26,

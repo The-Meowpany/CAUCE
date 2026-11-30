@@ -26,7 +26,7 @@ comparable con la incertidumbre a la vista, no meteorología oficial.
 
 ```powershell
 cd firmware
-pio test -e native          # 575 tests en host (Unity)
+pio test -e native          # 579 tests en host (Unity)
 pio run -e esp32dev         # build ESP32
 cd ..\backend
 pip install -r requirements.txt
@@ -162,7 +162,7 @@ docs/en/ + docs/es/     espejos inglés/español (índice abajo)
 
 ## Estado
 
-575 firmware + 853 backend tests + build ESP32 + E2E = **1428 chequeos
+579 firmware + 853 backend tests + build ESP32 + E2E = **1432 chequeos
 automatizados en verde**. Qué existe y qué no: [STATUS.md](STATUS.md)
 (inglés).
 

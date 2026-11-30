@@ -38,6 +38,7 @@ class ScriptedBus final : public ISpiBus {
   std::vector<std::pair<uint8_t, uint8_t>> writes;
   int selectBalance = 0;
   bool selected = false;
+  bool lineStuckLow = false;
 
   void beginTransaction() override {
     selected = true;
@@ -68,12 +69,19 @@ class ScriptedBus final : public ISpiBus {
       if (register_ == kIrqFlagsRegister) {
         registers[register_] =
             static_cast<uint8_t>(registers[register_] & ~out);
+      } else if (register_ == cauce::hal::kRegOpMode) {
+        // LongRangeMode only changes while the chip is in Sleep; elsewhere the write is ignored.
+        const uint8_t old = registers[register_];
+        const bool asleep = (old & cauce::hal::kModeFieldMask) == cauce::hal::kModeSleep;
+        const uint8_t longRange = asleep ? (out & 0x80) : (old & 0x80);
+        registers[register_] = static_cast<uint8_t>(longRange | (out & 0x7F));
       } else {
         registers[register_] = out;
       }
       return 0x00;
     }
 
+    if (lineStuckLow) return 0x00;
     uint8_t value = 0x00;
     const auto it = registers.find(register_);
     if (it != registers.end()) value = it->second;
@@ -233,10 +241,50 @@ void test_begin_selects_lora_not_the_fsk_reset_default() {
 void test_begin_pins_the_frequency() {
   Rig rig;
   beginSuccessfully(rig);
-  // FRF = f * 64 / 32 MHz = 868100000 * 64 / 32000000 = 1736 = 0x6C8.
-  TEST_ASSERT_TRUE(rig.spi.wrote(0x06, 0x00));
+  // FRF = f * 2^19 / 32 MHz. Datasheet check value: 0x6C8000 is 434 MHz.
+  TEST_ASSERT_EQUAL_UINT32(0x6C8000u, static_cast<uint32_t>((434000000ULL << 19) / 32000000ULL));
+  TEST_ASSERT_TRUE(rig.spi.wrote(0x06, 0xD9));
   TEST_ASSERT_TRUE(rig.spi.wrote(0x07, 0x06));
-  TEST_ASSERT_TRUE(rig.spi.wrote(0x08, 0xC8));
+  TEST_ASSERT_TRUE(rig.spi.wrote(0x08, 0x66));
+}
+
+void test_begin_drives_the_pa_boost_pin() {
+  Rig rig;
+  beginSuccessfully(rig);
+  // 14 dBm on PA_BOOST: 0x80 | (14 - 2).
+  TEST_ASSERT_TRUE(rig.spi.wrote(cauce::hal::kRegPaConfig, 0x8C));
+}
+
+void test_begin_enables_low_data_rate_only_for_long_symbols() {
+  Rig fast;
+  beginSuccessfully(fast);
+  TEST_ASSERT_TRUE(fast.spi.wrote(cauce::hal::kRegModemConfig3, 0x04));
+  Rig slow;
+  cauce::hal::Sx1276Config config;
+  config.spreadingFactor = 11;  // 16.4 ms at 125 kHz
+  beginSuccessfully(slow, config);
+  TEST_ASSERT_TRUE(slow.spi.wrote(cauce::hal::kRegModemConfig3, 0x0C));
+}
+
+void test_begin_fails_when_the_chip_does_not_answer() {
+  Rig rig;
+  rig.spi.lineStuckLow = true;
+  TEST_ASSERT_FALSE(rig.radio.begin(cauce::hal::Sx1276Config{}));
+  TEST_ASSERT_FALSE(rig.radio.canSendNow());
+}
+
+void test_receive_reads_the_fifo_without_writing_it() {
+  Rig rig;
+  beginSuccessfully(rig);
+  rig.spi.registers[kIrqFlagsReg] = cauce::hal::kIrqRxDone;
+  rig.spi.registers[cauce::hal::kRegRxNbBytes] = 3;
+  rig.spi.registers[cauce::hal::kRegFifo] = 0x5A;
+  rig.spi.clearLog();
+  uint8_t buffer[8] = {};
+  TEST_ASSERT_EQUAL_INT(3, rig.radio.receive(buffer, sizeof(buffer)));
+  TEST_ASSERT_EQUAL_HEX8(0x5A, buffer[0]);
+  TEST_ASSERT_EQUAL_HEX8(0x5A, buffer[2]);
+  TEST_ASSERT_EQUAL_UINT32(0, rig.spi.countWritesTo(cauce::hal::kRegFifo));
 }
 
 void test_begin_uses_a_private_sync_word() {
@@ -265,7 +313,7 @@ void test_begin_configures_modulation_and_crc() {
 void test_begin_configures_masks_and_the_dio_mapping() {
   Rig rig;
   beginSuccessfully(rig);
-  TEST_ASSERT_TRUE(rig.spi.wrote(cauce::hal::kRegIrqFlagsMask, 0x3F));
+  TEST_ASSERT_TRUE(rig.spi.wrote(cauce::hal::kRegIrqFlagsMask, 0x97));
   TEST_ASSERT_TRUE(rig.spi.wrote(cauce::hal::kRegDioMapping1, 0x40));
 }
 
@@ -601,6 +649,10 @@ void registerSx1276Tests() {
   RUN_TEST(test_begin_refuses_an_unknown_bandwidth_code);
   RUN_TEST(test_begin_selects_lora_not_the_fsk_reset_default);
   RUN_TEST(test_begin_pins_the_frequency);
+  RUN_TEST(test_begin_drives_the_pa_boost_pin);
+  RUN_TEST(test_begin_enables_low_data_rate_only_for_long_symbols);
+  RUN_TEST(test_begin_fails_when_the_chip_does_not_answer);
+  RUN_TEST(test_receive_reads_the_fifo_without_writing_it);
   RUN_TEST(test_begin_uses_a_private_sync_word);
   RUN_TEST(test_begin_configures_modulation_and_crc);
   RUN_TEST(test_begin_configures_masks_and_the_dio_mapping);

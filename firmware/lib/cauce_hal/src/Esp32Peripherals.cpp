@@ -83,12 +83,13 @@ bool Esp32OneWire::readBit() {
   noInterrupts();
   pinMode(pin_, OUTPUT);
   digitalWrite(pin_, LOW);
-  delayMicroseconds(6);
+  // The sample must fall within 15 us of the falling edge, and each pinMode() spends part of it.
+  delayMicroseconds(2);
   pinMode(pin_, INPUT);
-  delayMicroseconds(9);
+  delayMicroseconds(7);
   const bool bit = digitalRead(pin_) == HIGH;
   interrupts();
-  delayMicroseconds(55);
+  delayMicroseconds(61);
   return bit;
 }
 

@@ -68,6 +68,7 @@ constexpr uint8_t kFifoLowestAddress = 0x00;
 enum Sx1276Register : uint8_t {
   kRegFifo = 0x00,
   kRegOpMode = 0x01,
+  kRegPaConfig = 0x09,
   kRegLna = 0x0C,
   kRegFifoAddrPtr = 0x0D,
   kRegFifoTxBaseAddr = 0x0E,
@@ -101,6 +102,7 @@ enum Sx1276Register : uint8_t {
 // said it did.
 constexpr uint8_t kModeFieldMask = 0x07;
 constexpr uint8_t kModeLongRange = 0x80;
+constexpr uint8_t kPaBoost = 0x80;
 
 enum Sx1276Mode : uint8_t {
   kModeSleep = 0x00,
