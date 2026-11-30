@@ -89,7 +89,7 @@ leaf wetness board · DS3231 (±2 ppm; NTP > DS3231 > internal hierarchy) ·
 microSD 32 GB (CSV archive) · 20 W panel, 12 V 7 Ah battery, PWM charge
 controller, DC-DC, fuse, series diode · weatherproof box with cable glands · 915 MHz
 antenna · commercial ABS radiation shield + mast (2 m installation
-protocol, WMO practice). 22 variables per station. The first station
+protocol, WMO practice). 21 variables per station. The first station
 built is the prototype that has to pass section 8.
 
 The LTR390 replaces the VEML6075, which Vishay discontinued: it gives the
@@ -128,8 +128,8 @@ panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
 
 The call caps tools and equipment at 50 % of the project. The stations,
 the central node and their components are the project's product, the way
-plants are in a garden project, and do not count towards it; the note to
-the fund asks it to confirm this reading. The sponsoring organisation
+plants are in a garden project, and do not count towards it. The
+rules do not state this, so nothing is bought before the fund confirms it. The sponsoring organisation
 charges no administrative costs; bank and card fees come out of the
 contingency. The sponsoring organisation is El Abrojo. Import taxes (USD 640.45 under Decreto 50/2026, 60 % of
 each parcel, at least USD 20) sit inside the USD 4,000. The stations are
