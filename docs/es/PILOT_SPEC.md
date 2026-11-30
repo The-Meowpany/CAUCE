@@ -101,7 +101,11 @@ SPS30 (`pm_pms5003=1`, pierde PM4) si el SPS30 no se consigue a tiempo.
 
 Cada sensor tiene driver en el firmware y una clave de config que lo
 habilita; el mapa de pines está en `HARDWARE.md`. Los drivers están
-probados en host contra buses simulados y todavía no corrieron en placa.
+probados en host contra buses simulados y todavía no corrieron en placa. Los
+circuitos de batería, irradiancia, mojado de hojas y potencial hídrico, sus
+límites y el estado de validación, incluida la Orange Pi sin probar, están en
+`HARDWARE.md`. La irradiancia es un índice relativo y el mojado de hojas, una
+placa testigo.
 
 ## 5. Costo por estación
 

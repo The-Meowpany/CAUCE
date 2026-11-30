@@ -77,6 +77,128 @@ Notas que cambian cómo se pueden leer los números:
 - **Validación**: los ceros de lluvia, luz, UV, irradiancia, viento y rayos, y una veleta que
   mantiene su rumbo, no se marcan como sensor trabado: son el estado de reposo.
 
+## Circuitos analógicos
+
+Valores de diseño, obtenidos del firmware y de los límites de las piezas. Ninguno se construyó.
+
+### Tensión de batería (GPIO36)
+
+```
+batería + --[ fusible ]--[ 100k 1% ]--+--------------- GPIO36
+                                      |        |
+                                 [ 20k+2k 1% ] [ 100 nF ]
+                                      |        |
+batería - ----------------------------+--------+------ GND
+```
+
+- `V_adc = V_bat * 22 / 122`: con 12,0 V lee 2,16 V, con 14,4 V lee 2,60 V y con 15,0 V lee 2,70 V.
+  16,5 V es el límite (2,98 V); por encima el ADC pierde exactitud.
+- Dos resistencias al 1 % dejan hasta 1,6 % de error de relación. Se elimina una vez por nodo: se
+  mide la batería con el multímetro y se carga `battery_divider_ratio` = `V_bat / V_adc`.
+- Consume 0,1 mA de la batería en forma permanente. Aceptación: a menos de 0,1 V del multímetro
+  en tres niveles de carga.
+
+### Irradiancia relativa (GPIO39)
+
+```
+                    Rf (se elige en banco)
+              +-----[    ]-----+
+              |     100 nF     |
+              +------||--------+
+              |                |
+  BPW34 K ----+---|-  \        |
+                  |    >-------+--[ 1k ]--+-- GPIO39
+  BPW34 A --+-----|+  /                   |
+            |     LM358 a 3,3 V        [ 100 nF ]
+           GND                            |
+                                         GND
+```
+
+- Modo fotocorriente, sin polarización: `V_out = I_ph * Rf`. A 3,3 V el LM358 llega a unos 1,8 V,
+  así que pleno sol se ajusta a 1,3-1,6 V y **una lectura por encima de 1,7 V está saturada y se
+  descarta**.
+- Elección de Rf: con difusor, cielo despejado y a menos de una hora del mediodía solar. Se empieza
+  en 470 ohm y se sube por los valores del kit hasta caer en esa ventana. Todas las estaciones
+  usan el mismo valor y el mismo difusor impreso.
+- El fotodiodo responde de 400 a 1100 nm y el difusor no tiene respuesta coseno medida: el
+  resultado es un **índice, no irradiancia absoluta**. El canal conserva la unidad `W/m2` del
+  modelo de datos; hay que mostrarlo como relativo y no compararlo con un piranómetro.
+- Escala comparable: en la co-localización una estación es la referencia (escala 1). El
+  `irradiance_wm2_per_mv` de cada nodo es el de la referencia por el cociente de ambas salidas,
+  promediado entre las 10 y las 15 h en días despejados.
+- Validación: al menos tres días despejados, dispersión entre estaciones menor al 10 % en esa
+  ventana, lectura nocturna menor a 20 mV y ninguna muestra saturada.
+
+### Mojado de hojas (GPIO32): una placa testigo
+
+La placa de gotas con su módulo LM393 detecta agua entre dos peines de cobre. **No es un sensor de
+mojado foliar**: no tiene recubrimiento, ni masa térmica parecida a una hoja, ni calibración de
+fábrica. Informa cuán mojada está una placa testigo.
+
+- Conexión: módulo a 3,3 V, salida analógica a GPIO32 por 1k y 100 nF. La salida del comparador
+  no se usa. El módulo queda en la caja; afuera va solo la placa.
+- Montaje: a 45 grados, mirando al sur (lejos del sol del mediodía), a 30 cm del suelo o a la
+  altura del cultivo, a cielo abierto, lejos de la caja y del escudo. Igual en todas las estaciones.
+- Calibración: placa seca y placa con película de agua, en `leaf_wetness_dry_mv` y
+  `leaf_wetness_wet_mv`.
+- Interpretación: lo útil es la **duración por encima de un umbral**, 30 % hasta verificarlo. No
+  se deriva riesgo de hongos.
+- Validación: 20 observaciones visuales (seco, rocío, llovizna, lluvia) con lectura simultánea; al
+  menos 90 % de acuerdo en mojado o seco. Si no se alcanza, el canal se informa solo como
+  presencia de lluvia. Limpiar cada mes y cambiar la placa si la lectura en seco deriva más de
+  10 %: los peines se corroen porque están siempre alimentados.
+
+### Potencial hídrico del suelo (GPIO33)
+
+El MCP23017 es solo la **llave de excitación**. La medición la hace el ADC1 del ESP32.
+
+```
+ MCP23017                                        MCP23017
+  GPA0 ----[ 10k 1% ]----+----[ bloque de yeso ]---- GPA1
+                         |
+                      [ 1k ]
+                         |
+                      GPIO33 (ADC1 del ESP32)    acá no va capacitor
+```
+
+| Paso | GPA0 | GPA1 | Lo que lee el ADC |
+|---|---|---|---|
+| 1, directo | 3,3 V | 0 V | `Vf = 3,3 * Rb / (Rb + 10k)` |
+| 2, inverso | 0 V | 3,3 V | `Vr = 3,3 * 10k / (Rb + 10k)` |
+| 3, reposo | 0 V | 0 V | nada: no circula corriente por el bloque |
+
+- Cada paso es una escritura I2C en OLATA seguida de 16 conversiones promediadas. Las dos
+  polaridades duran casi lo mismo, así que la carga neta es cercana a cero, no exactamente cero.
+- Control: `Vf + Vr` tiene que dar la alimentación con 15 % de tolerancia, o la lectura se rechaza.
+- Valor: `mV = (Vf + 3300 - Vr) / 2` y `Rb = 10k * mV / (3300 - mV)`. Después el firmware aplica
+  `soil_potential_kpa_per_mv * mV + soil_potential_offset_kpa`.
+- Esa recta es una aproximación: el bloque de yeso no es lineal y los artesanales difieren entre
+  sí. Hasta ajustar cada bloque, el canal ordena más seco y más húmedo, y **sus kPa no son
+  mediciones**.
+- Rango útil: `Rb` de 0,5k a 100k (157 a 3000 mV). Fuera de él el ADC no es exacto.
+- Validación: cada bloque desde saturado hasta seco al aire, pesando la maceta, con al menos seis
+  puntos; a humedad constante la lectura no puede derivar más de 5 % en 24 h.
+- Sin MCP23017 (`soil_potential_ac=0`) GPA0 pasa a ser 3,3 V y GPA1 pasa a ser GND. La corriente
+  circula en un solo sentido y el bloque se polariza: sirve para ensayos de días, no de una temporada.
+
+## Estado de validación
+
+"Probado por software" quiere decir tests en la PC contra buses simulados y chips simulados. No
+dice nada de una placa cableada.
+
+| Parte | Software | En placa | En campo |
+|---|---|---|---|
+| Drivers de todos los sensores | sí | **no** | **no** |
+| Enlace LoRa entre dos radios | chip simulado | **no** | **no** |
+| Los cuatro circuitos analógicos de arriba | solo la conversión | **no** | **no** |
+| Energía y autonomía | no | **no** | **no** |
+| Central en x86 | sí, contenedor ejecutado | no corresponde | **no** |
+| **Central en Orange Pi Zero 3 (ARM, 1 GB)** | la imagen declara arm64, **nunca se ejecutó** | **no** | **no** |
+
+La Orange Pi es un riesgo de integración por sí sola. Antes de depender de ella: construir e iniciar
+el contenedor en la placa, recibir 24 h de tramas del gateway, no pasar de 700 MB de memoria y
+soportar un corte de luz sin perder la base. Si algo de esto falla, la central pasa a una PC x86.
+
 ## Mapa de pines (ESP32-WROOM-32)
 
 | GPIO | Uso |

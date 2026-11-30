@@ -99,7 +99,10 @@ SPS30 cannot be bought in time.
 
 Every sensor has a driver in the firmware and a config key that enables
 it; the pin map is in `HARDWARE.md`. Drivers are host-tested against
-scripted buses and have not yet run on a board.
+scripted buses and have not yet run on a board. The battery, irradiance, leaf
+wetness and soil potential circuits, their limits and the validation status,
+including the untested Orange Pi, are in `HARDWARE.md`. Irradiance is a
+relative index and leaf wetness is a witness plate.
 
 ## 5. Station cost
 
