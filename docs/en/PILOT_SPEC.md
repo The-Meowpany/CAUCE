@@ -20,9 +20,10 @@ point-to-point link · 1 central API · 1 microclimate viewer.
 
 Golden rule: **the node never depends on the gateway to measure.**
 
-Purchase rule: **no component gets bought in quantity until the
-prototype passes acceptance**: the prototype is a full station, so
-every sensor type is validated before the lot.
+Purchase rule: parts are ordered once per seller, because a second order
+pays the import minimum again. **No station is installed until the
+prototype passes acceptance**: the prototype is a full station, so every
+sensor type is validated before deployment, and it stays as the spare.
 
 The project's causal chain:
 **measure → validate → calibrate → preserve → transmit → compare →
@@ -86,7 +87,7 @@ hand-made gypsum block (soil water potential, read with alternating
 polarity through an MCP23017 expander) and DS18B20 (soil temperature) ·
 leaf wetness board · DS3231 (±2 ppm; NTP > DS3231 > internal hierarchy) ·
 microSD 32 GB (CSV archive) · 20 W panel, 12 V 7 Ah battery, PWM charge
-controller, DC-DC, fuse, TVS · weatherproof box with cable glands · 915 MHz
+controller, DC-DC, fuse, series diode · weatherproof box with cable glands · 915 MHz
 antenna · commercial ABS radiation shield + mast (2 m installation
 protocol, WMO practice). 22 variables per station. The first station
 built is the prototype that has to pass section 8.
@@ -102,23 +103,26 @@ scripted buses and have not yet run on a board.
 
 ## 5. Station cost
 
-Lowest prices found on 2026-11-21: AliExpress shipping to Uruguay for the
+Prices found on 2026-11-21 and 2026-11-30: AliExpress shipping to Uruguay for the
 electronics, local stores for what is heavy or cheaper locally (battery,
 panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
-291.70 per station, itemised in the budget document.
+294.39 per station, itemised in the budget document.
 
 ## 6. Budget (USD 4,000, Fondo Juventudes en Acción Climática 2026-2027)
 
 | Item | USD |
 |---|---|
-| 4 identical stations | 1,166.80 |
+| 5 identical stations (4 installed, 1 prototype and spare) | 1,471.95 |
 | Central node: gateway and server (Orange Pi Zero 3) | 72.45 |
-| Tools, test instruments, printer, ESP32 terminal boards and adapters (price pending) | 291.77 |
-| Import taxes on the equipment | 459.13 |
-| Materials and supplies (installation, assembly, ink, paper, vinyl) | 296.81 |
-| Workshops: fares for the youths presenting at the fund's closing event | 66.20 |
-| Transport and subsistence (team fares, meals, parcel delivery) | 1,226.98 |
-| Contingency | 419.86 |
+| ESP32 terminal boards, radio adapters, antenna cables, passives | 132.46 |
+| Import taxes | 640.45 |
+| Parcel delivery | 75.00 |
+| Assembly and installation materials | 110.73 |
+| Tools and test instruments | 141.25 |
+| 3D printer, printer and laminator | 559.31 |
+| Supplies: filament, ink, paper, vinyl | 270.13 |
+| Team transport and meals | 250.00 |
+| Contingency | 276.27 |
 | **Project total** | **4,000.00** |
 
 The call caps tools and equipment at 50 % of the project. The stations,
@@ -126,15 +130,16 @@ the central node and their components are the project's product, the way
 plants are in a garden project, and do not count towards it; the note to
 the fund asks it to confirm this reading. The sponsoring organisation
 charges no administrative costs; bank and card fees come out of the
-contingency. Import taxes (USD 459.13 under Decreto 50/2026, 60 % of
+contingency. Import taxes (USD 640.45 under Decreto 50/2026, 60 % of
 each parcel, at least USD 20) sit inside the USD 4,000. Workshops are open
 and free; participants are invited to join the project and its GitHub
 organisation, and get project stickers and an online participation
 certificate: they register on the platform made by meowpany after taking
 part and sign a paper sheet, and the team checks one against the other.
 The team prints guides, signature sheets and stickers on its own printer, and the equipment stays with the project after the grant period. Execution runs
-until 2027-04-15; the final report is presented on 2027-04-22. There is no
-3D printer: a commercial radiation shield costs less than printing one.
+until 2027-04-15; the final report is presented on 2027-04-22. The 3D
+printer makes brackets, diffusers and workshop pieces; the radiation
+shield is bought.
 Gypsum blocks are made in-house. No physical interventions line: the
 project generates evidence to evaluate measures, it doesn't execute them.
 
