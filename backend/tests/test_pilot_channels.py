@@ -48,6 +48,11 @@ def test_every_firmware_channel_has_a_label_and_a_budget(name):
         f"{name} has no Spanish label; the dashboard would show the raw identifier")
     budget = budget_for(name)
     assert budget is not None and budget.components and budget.assumption.strip()
+    if name == "solar_irradiance":
+        # Uncalibrated: an absolute unit would claim more than the part can measure.
+        source = TYPES_CPP.read_text(encoding="utf-8")
+        assert '"solar_irradiance", "rel"' in source
+        assert variables.unit_for(name) == budget.unit == "rel"
 
 
 @pytest.mark.parametrize("name", ["co2", "pm2_5", "solar_irradiance", "rainfall",

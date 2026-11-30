@@ -110,9 +110,9 @@ struct NodeConfig {
   float leafWetnessDryMv{3000.0f};
   float leafWetnessWetMv{800.0f};
   bool irradianceEnabled{false};
-  // BPW34 behind a transimpedance stage: W/m2 per mV. Uncalibrated until compared against a
-  // pyranometer, which is why the default is a datasheet-derived starting point.
-  float irradianceWm2PerMv{0.5f};
+  // BPW34 behind a transimpedance stage: relative index per mV. The co-location reference node
+  // stays at 1; the others are scaled to it.
+  float irradianceIndexPerMv{1.0f};
   bool soilPotentialEnabled{false};
   // Gypsum block suction, kPa = scale * mV + offset, fitted per soil type.
   float soilPotentialKpaPerMv{0.6f};

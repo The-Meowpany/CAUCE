@@ -130,7 +130,7 @@ constexpr FloatKey kSensorFloats[] = {
     {"soil_moisture_wet_mv", &NodeConfig::soilMoistureWetMv},
     {"leaf_wetness_dry_mv", &NodeConfig::leafWetnessDryMv},
     {"leaf_wetness_wet_mv", &NodeConfig::leafWetnessWetMv},
-    {"irradiance_wm2_per_mv", &NodeConfig::irradianceWm2PerMv},
+    {"irradiance_index_per_mv", &NodeConfig::irradianceIndexPerMv},
     {"soil_potential_kpa_per_mv", &NodeConfig::soilPotentialKpaPerMv},
     {"soil_potential_offset_kpa", &NodeConfig::soilPotentialOffsetKpa},
     {"battery_divider_ratio", &NodeConfig::batteryDividerRatio},

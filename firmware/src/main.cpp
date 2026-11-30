@@ -677,7 +677,7 @@ void setup() {
     if (sensors.irradianceEnabled) {
       addIfPresent(new cauce::drivers::AnalogSensorDriver(
           adc, IRRADIANCE_ADC_PIN, "IRR-1", "BPW34-TIA", cauce::Variable::SolarIrradiance,
-          Mapping::Linear, sensors.irradianceWm2PerMv, 0.0f));
+          Mapping::Linear, sensors.irradianceIndexPerMv, 0.0f));
     }
     if (sensors.soilPotentialEnabled && sensors.soilPotentialAc) {
       addIfPresent(new cauce::drivers::GypsumAcDriver(

@@ -69,8 +69,7 @@ Notas que cambian cómo se pueden leer los números:
   pulso por segundo, 0,3 mm por vuelco). Son un punto de partida; la co-localización los reemplaza.
 - **Rayos**: una descarga es una interrupción, contada en el loop (nunca en la ISR). Un
   intervalo sin descargas reporta 0 descargas y *ninguna* distancia; cero significaría "encima".
-- La **irradiancia** de un fotodiodo es relativa hasta ajustar su ganancia contra un
-  piranómetro.
+- La **irradiancia** de un fotodiodo es un índice sin unidad (`rel`), no W/m2.
 - **Humedad de suelo / mojado foliar** son porcentajes entre una lectura seca y una húmeda, no
   contenido volumétrico de agua.
 - **Lluvia** es lámina por intervalo de muestreo; los totales diarios son sumas en la central.
@@ -121,11 +120,12 @@ batería - ----------------------------+--------+------ GND
   en 470 ohm y se sube por los valores del kit hasta caer en esa ventana. Todas las estaciones
   usan el mismo valor y el mismo difusor impreso.
 - El fotodiodo responde de 400 a 1100 nm y el difusor no tiene respuesta coseno medida: el
-  resultado es un **índice, no irradiancia absoluta**. El canal conserva la unidad `W/m2` del
-  modelo de datos; hay que mostrarlo como relativo y no compararlo con un piranómetro.
+  resultado es un **índice, no irradiancia absoluta**. Su unidad es `rel` y no se
+  compara con un piranómetro.
 - Escala comparable: en la co-localización una estación es la referencia (escala 1). El
-  `irradiance_wm2_per_mv` de cada nodo es el de la referencia por el cociente de ambas salidas,
-  promediado entre las 10 y las 15 h en días despejados.
+  `irradiance_index_per_mv` de cada nodo es el de la referencia por el cociente de ambas salidas,
+  promediado entre las 10 y las 15 h en días despejados. El rango del índice es 0-1700. En un nodo con escala menor a
+  1 una salida saturada puede quedar dentro del rango: revisar sus milivoltios crudos en banco.
 - Validación: al menos tres días despejados, dispersión entre estaciones menor al 10 % en esa
   ventana, lectura nocturna menor a 20 mV y ninguna muestra saturada.
 
@@ -312,7 +312,7 @@ completa); esta tabla lista los componentes y el motivo de cada elección.
 | PM | SPS30 | también PM4, y un sensor hecho para uso prolongado a la intemperie; el PMS5003 es la alternativa barata |
 | CO2 | MH-Z19C | NDIR, no una estimación |
 | UV | LTR390 | índice UV; en producción, a diferencia del VEML6075 discontinuado |
-| Luz / irradiancia | BH1750 + BPW34 | lux y W/m2 relativos son magnitudes distintas |
+| Luz / irradiancia | BH1750 + BPW34 | lux y un índice relativo son magnitudes distintas |
 | Viento / lluvia | anemómetro, veleta y balancín Misol | un kit, validado en el prototipo antes de comprar el resto |
 | Suelo | sonda capacitiva, bloque de yeso artesanal, DS18B20 | humedad, succión y temperatura |
 | Mojado foliar | sensor de rejilla | |

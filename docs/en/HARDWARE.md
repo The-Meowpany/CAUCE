@@ -66,7 +66,7 @@ Notes that change how the numbers may be read:
   per second, 0.3 mm per tip). They are starting points; co-location replaces them.
 - **Lightning**: a strike is an interrupt, counted in the loop (never in the ISR). An interval
   with no strike reports a count of 0 and *no* distance - zero would mean "overhead".
-- **Irradiance** from a photodiode is relative until its gain is fitted against a pyranometer.
+- **Irradiance** from a photodiode is a unitless index (`rel`), not W/m2.
 - **Soil moisture / leaf wetness** are percentages between a dry and a wet reading, not
   volumetric water content.
 - **Rain** is depth per sampling interval; daily totals are sums on the central.
@@ -116,11 +116,12 @@ battery - -------------------------+--------+------ GND
   the kit's values until the output falls in that window. Every station uses the same value and
   the same printed diffuser.
 - The photodiode responds to 400-1100 nm and its diffuser has no measured cosine response, so the
-  result is an **index, not absolute irradiance**. The channel keeps the `W/m2` unit of the data
-  model; it must be shown as relative and never compared with a pyranometer.
+  result is an **index, not absolute irradiance**. Its unit is `rel` and it must
+  never be compared with a pyranometer.
 - Comparable scale: during co-location one station is the reference (scale 1). Each other node's
-  `irradiance_wm2_per_mv` is the reference value times the ratio of both outputs, averaged between
-  10:00 and 15:00 on clear days.
+  `irradiance_index_per_mv` is the reference value times the ratio of both outputs, averaged between
+  10:00 and 15:00 on clear days. The index range is 0-1700. On a node with a scale below 1 a
+  saturated output can still fall inside it, so check that node's raw millivolts on the bench.
 - Validation: at least three clear days, spread between stations within 10 % in that window, zero
   reading at night below 20 mV, and no saturated sample.
 
@@ -303,7 +304,7 @@ this table lists the parts and the reason for each choice.
 | PM | SPS30 | PM4 as well, and a sensor built for long outdoor service; the PMS5003 is the cheap fallback |
 | CO2 | MH-Z19C | NDIR, not an estimate |
 | UV | LTR390 | UV index; in production, unlike the discontinued VEML6075 |
-| Light / irradiance | BH1750 + BPW34 | lux and relative W/m2 are different quantities |
+| Light / irradiance | BH1750 + BPW34 | lux and a relative index are different quantities |
 | Wind / rain | Misol cup anemometer, vane, tipping bucket | one kit, validated on the prototype before buying the rest |
 | Soil | capacitive probe, hand-made gypsum block, DS18B20 | moisture, suction and temperature |
 | Leaf wetness | grid sensor | |

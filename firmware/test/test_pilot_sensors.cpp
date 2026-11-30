@@ -119,6 +119,8 @@ void test_pilot_every_new_variable_has_a_finite_default_range() {
     TEST_ASSERT_TRUE(t.rangeMax[i] < 1e30f);
     TEST_ASSERT_TRUE(t.rangeMin[i] < t.rangeMax[i]);
   }
+  // Full sun is set to 1300-1600 mV and the stage saturates above 1700.
+  TEST_ASSERT_EQUAL_FLOAT(1700.0f, t.rangeMax[static_cast<uint8_t>(Variable::SolarIrradiance)]);
 }
 
 // ---------------------------------------------------------------------------
