@@ -123,9 +123,10 @@ el documento de presupuesto.
 | Materiales de armado e instalación | 110,73 |
 | Herramientas e instrumental de prueba | 141,25 |
 | Impresora 3D, impresora y plastificadora | 559,31 |
-| Insumos: filamento, tinta, papel y vinilo | 270,13 |
-| Transporte y alimentación del equipo | 250,00 |
-| Imprevistos | 276,27 |
+| Insumos: filamento, tinta, papel y vinilo | 182,13 |
+| Seis talleres: puestos de práctica reutilizables y materiales | 189,16 |
+| Transporte y alimentación del equipo | 223,52 |
+| Imprevistos | 201,59 |
 | **Total del proyecto** | **4.000,00** |
 
 Las bases limitan las herramientas y el equipamiento al 50 % del
@@ -133,10 +134,13 @@ proyecto. Las estaciones, el nodo central y sus componentes son el
 producto del proyecto, como las plantas en un proyecto de huerta, y no
 cuentan para ese tope; la nota al fondo pide confirmar este criterio. La
 organización patrocinadora no cobra gastos administrativos; las
-comisiones bancarias y de tarjeta salen de los imprevistos. Los tributos
+comisiones bancarias y de tarjeta salen de los imprevistos. La organización
+patrocinadora es El Abrojo. Los tributos
 de importación (USD 640,45 por el Decreto 50/2026, 60 % de cada envío, mínimo
-USD 20) están dentro de los USD 4.000. Los talleres son abiertos y
-gratuitos; a quienes participan se los invita a sumarse al proyecto y a su
+USD 20) están dentro de los USD 4.000. Todas las estaciones se
+instalan en la ciudad de Canelones; se llevan a los talleres y se prueban
+ahí, no queda una por escuela. Los seis talleres, en escuelas de verano y
+otros espacios, son abiertos y gratuitos; a quienes participan se los invita a sumarse al proyecto y a su
 organización en GitHub, y reciben stickers del proyecto y un certificado
 virtual de participación: después de participar se registran en la
 plataforma hecha por meowpany y firman una planilla en papel, y el equipo
@@ -148,6 +152,12 @@ La ejecución termina el 15/04/2027 y el informe final se presenta el
 talleres; el escudo de radiación se compra. Los bloques de yeso se fabrican en el proyecto. Sin
 línea de intervenciones físicas: el proyecto genera evidencia para evaluar
 medidas, no las ejecuta.
+
+Si no se permite comprar en el exterior, el mismo alcance se arma con
+piezas vendidas en Uruguay: sin partículas, CO₂, UV, rayos, dirección del
+viento ni irradiancia, con anemómetro y pluviómetro impresos y el bloque
+de yeso leído en continua. El firmware no cambia: cada sensor se habilita
+por configuración.
 
 Lo que queda después: hardware, firmware, protocolo, datos, metodología
 de calibración, plataforma.

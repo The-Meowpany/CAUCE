@@ -120,9 +120,10 @@ panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
 | Assembly and installation materials | 110.73 |
 | Tools and test instruments | 141.25 |
 | 3D printer, printer and laminator | 559.31 |
-| Supplies: filament, ink, paper, vinyl | 270.13 |
-| Team transport and meals | 250.00 |
-| Contingency | 276.27 |
+| Supplies: filament, ink, paper, vinyl | 182.13 |
+| Six workshops: reusable practice benches and materials | 189.16 |
+| Team transport and meals | 223.52 |
+| Contingency | 201.59 |
 | **Project total** | **4,000.00** |
 
 The call caps tools and equipment at 50 % of the project. The stations,
@@ -130,9 +131,11 @@ the central node and their components are the project's product, the way
 plants are in a garden project, and do not count towards it; the note to
 the fund asks it to confirm this reading. The sponsoring organisation
 charges no administrative costs; bank and card fees come out of the
-contingency. Import taxes (USD 640.45 under Decreto 50/2026, 60 % of
-each parcel, at least USD 20) sit inside the USD 4,000. Workshops are open
-and free; participants are invited to join the project and its GitHub
+contingency. The sponsoring organisation is El Abrojo. Import taxes (USD 640.45 under Decreto 50/2026, 60 % of
+each parcel, at least USD 20) sit inside the USD 4,000. The stations are
+all installed in the town of Canelones; they are taken to the workshops
+and tried out there, not left one per school. The six workshops, in summer
+schools and similar places, are open and free; participants are invited to join the project and its GitHub
 organisation, and get project stickers and an online participation
 certificate: they register on the platform made by meowpany after taking
 part and sign a paper sheet, and the team checks one against the other.
@@ -142,6 +145,11 @@ printer makes brackets, diffusers and workshop pieces; the radiation
 shield is bought.
 Gypsum blocks are made in-house. No physical interventions line: the
 project generates evidence to evaluate measures, it doesn't execute them.
+
+If purchases abroad are not allowed, the same scope is built with parts
+sold in Uruguay: no PM, CO₂, UV, lightning, wind direction or irradiance,
+printed anemometer and rain gauge, gypsum block read in DC. The firmware
+does not change; each sensor is enabled by configuration.
 
 What remains afterwards: hardware, firmware, protocol, data,
 calibration methodology, platform.
