@@ -73,8 +73,8 @@ Thresholds defaultThresholds() {
   set(Variable::UvIndex, 0.0f, 20.0f, 10.0f);
   set(Variable::UvaIndex, 0.0f, 20.0f, 10.0f);
   set(Variable::UvbIndex, 0.0f, 20.0f, 10.0f);
-  // Irradiance: the solar constant is ~1361 W/m2; clear-sky surface values stay below ~1200.
-  set(Variable::SolarIrradiance, 0.0f, 1500.0f, 1200.0f);
+  // Relative irradiance: at scale 1 the index is the stage's output in mV, saturated above 1700.
+  set(Variable::SolarIrradiance, 0.0f, 1700.0f, 1400.0f);
   // Direction is circular: 359 -> 1 is a 2 degree step, so a rate limit would flag every
   // northerly wind. Range only.
   set(Variable::WindDirection, 0.0f, 360.0f, 3.4e38f);

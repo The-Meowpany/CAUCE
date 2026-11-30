@@ -260,7 +260,7 @@ BUDGETS: dict[str, dict[str, dict]] = {
         for name in ("uv_index", "uva_index", "uvb_index")
     },
     "solar_irradiance": {
-        "unit": "W/m²",
+        "unit": "rel",
         "components": {
             # A photodiode is not a thermopile: its spectral response is narrower than sunlight.
             "spectral_mismatch_pct_of_reading": 25.0,
@@ -268,10 +268,10 @@ BUDGETS: dict[str, dict[str, dict]] = {
             "quantisation": 1.0,
         },
         "assumption": (
-            "A BPW34 photodiode behind a transimpedance stage with a gain taken from its "
-            "datasheet, never compared against a pyranometer. It is relative irradiance: it "
-            "ranks sunny and cloudy hours within one node and is not comparable between nodes "
-            "until each gain has been fitted against a reference."
+            "A BPW34 photodiode behind a transimpedance stage, reported as a unitless index and "
+            "never compared against a pyranometer. It ranks sunny and cloudy hours within one "
+            "node and is not comparable between nodes until each scale has been fitted against "
+            "the co-location reference node. It cannot be read as W/m²."
         ),
     },
     "wind_direction": {

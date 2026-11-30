@@ -29,7 +29,7 @@ constexpr VariableEntry kVariables[] = {
     {Variable::UvIndex, "uv_index", "UVI"},
     {Variable::UvaIndex, "uva_index", "UVI"},
     {Variable::UvbIndex, "uvb_index", "UVI"},
-    {Variable::SolarIrradiance, "solar_irradiance", "W/m2"},
+    {Variable::SolarIrradiance, "solar_irradiance", "rel"},
     {Variable::WindDirection, "wind_direction", "deg"},
     {Variable::Rainfall, "rainfall", "mm"},
     {Variable::SoilMoisture, "soil_moisture", "%"},

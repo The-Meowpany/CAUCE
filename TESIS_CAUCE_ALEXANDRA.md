@@ -403,7 +403,7 @@ Implemented variables (24), each with a driver, a default validity range and an 
 | Group | Variables (default range) | Part |
 |---|---|---|
 | Air | temperature (−40..85 °C), relative humidity (0–100 %RH), pressure (300–1100 hPa) | BME280 |
-| Light and radiation | illuminance (0–200 000 lx); relative solar irradiance (0–1500 W/m²); UV index with separate UVA and UVB (0–20) | BH1750, BPW34, VEML6075 |
+| Light and radiation | illuminance (0–200 000 lx); relative solar irradiance (unitless index, 0–1700); UV index with separate UVA and UVB (0–20) | BH1750, BPW34, VEML6075 |
 | Air quality | CO₂ by NDIR (300–10 000 ppm); PM1, PM2.5, PM4, PM10 (0–1000 µg/m³); TVOC (optional) | MH-Z19C, SPS30, CCS811 |
 | Wind and rain | wind speed (0–60 m/s), wind direction (0–360°), rainfall per interval (0–300 mm) | cup anemometer, vane, tipping bucket |
 | Soil and canopy | soil moisture (0–100 %), soil water potential (0–2000 kPa), soil temperature (−20..70 °C), leaf wetness (0–100 %) | capacitive probe, gypsum block, DS18B20, grid |
