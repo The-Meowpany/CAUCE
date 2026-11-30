@@ -14,7 +14,7 @@ registros ambientales durante el período piloto.
 
 ## 2. Alcance congelado
 
-5 nodos: 4 estaciones idénticas + 1 nodo central (gateway y servidor) · 1 carrier PCB CAUCE-Node · 1 protocolo
+5 nodos: 4 estaciones idénticas + 1 nodo central (gateway y servidor) · 1 placa de borneras comercial para el ESP32 por estación · 1 protocolo
 de datos · 1 esquema de calibración · 1 sistema de almacenamiento local ·
 1 enlace LoRa punto a punto · 1 API central · 1 visor microclimático.
 
@@ -115,11 +115,11 @@ el documento de presupuesto.
 |---|---|
 | 4 estaciones idénticas | 1.166,80 |
 | Nodo central: gateway y servidor (Orange Pi Zero 3) | 72,45 |
-| Herramientas, instrumental de prueba, impresora, placas CAUCE-Node | 266,77 |
-| Tributos de importación del equipamiento | 479,13 |
+| Herramientas, instrumental de prueba, impresora, placas de borneras para ESP32 y adaptadores (precio pendiente) | 291,77 |
+| Tributos de importación del equipamiento | 459,13 |
 | Materiales e insumos (instalación, armado, tinta, papel, vinilo) | 296,81 |
 | Talleres: boletos de los jóvenes que presentan en el cierre del fondo | 66,20 |
-| Transporte y viáticos (boletos y alimentación del equipo, entrega de envíos) | 1.231,98 |
+| Transporte y viáticos (boletos y alimentación del equipo, entrega de envíos) | 1.226,98 |
 | Imprevistos | 419,86 |
 | **Total del proyecto** | **4.000,00** |
 
@@ -129,7 +129,7 @@ producto del proyecto, como las plantas en un proyecto de huerta, y no
 cuentan para ese tope; la nota al fondo pide confirmar este criterio. La
 organización patrocinadora no cobra gastos administrativos; las
 comisiones bancarias y de tarjeta salen de los imprevistos. Los tributos
-de importación (USD 479,13 por el Decreto 50/2026, 60 % de cada envío, mínimo
+de importación (USD 459,13 por el Decreto 50/2026, 60 % de cada envío, mínimo
 USD 20) están dentro de los USD 4.000. Los talleres son abiertos y
 gratuitos; a quienes participan se los invita a sumarse al proyecto y a su
 organización en GitHub, y reciben un certificado y stickers del proyecto.
