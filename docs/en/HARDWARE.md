@@ -73,6 +73,126 @@ Notes that change how the numbers may be read:
 - **Validation**: zeros on rain, light, UV, irradiance, wind speed and lightning, and a vane
   that holds its heading, are not flagged as a stuck sensor - they are the resting state.
 
+## Analogue front ends
+
+Design values, derived from the firmware and the parts' limits. None has been built.
+
+### Battery voltage (GPIO36)
+
+```
+battery + --[ fuse ]--[ 100k 1% ]--+--------------- GPIO36
+                                   |        |
+                              [ 20k+2k 1% ] [ 100 nF ]
+                                   |        |
+battery - -------------------------+--------+------ GND
+```
+
+- `V_adc = V_bat * 22 / 122`: 12.0 V reads 2.16 V, 14.4 V reads 2.60 V and 15.0 V reads 2.70 V.
+  16.5 V is the ceiling (2.98 V); above it the ADC loses accuracy.
+- Two 1 % resistors leave up to 1.6 % of ratio error. Remove it once per node: measure the battery
+  with the multimeter and set `battery_divider_ratio` to `V_bat / V_adc`.
+- It draws 0.1 mA from the battery all the time. Acceptance: within 0.1 V of the multimeter at
+  three charge levels.
+
+### Relative irradiance (GPIO39)
+
+```
+                    Rf (chosen on the bench)
+              +-----[    ]-----+
+              |     100 nF     |
+              +------||--------+
+              |                |
+  BPW34 K ----+---|-  \        |
+                  |    >-------+--[ 1k ]--+-- GPIO39
+  BPW34 A --+-----|+  /                   |
+            |     LM358 at 3.3 V       [ 100 nF ]
+           GND                            |
+                                         GND
+```
+
+- Photocurrent mode, zero bias: `V_out = I_ph * Rf`. At 3.3 V the LM358 reaches about 1.8 V, so
+  full sun is set to 1.3-1.6 V and **a reading above 1.7 V is saturated and discarded**.
+- Choosing Rf: diffuser on, clear sky, within an hour of solar noon. Start at 470 ohm and move up
+  the kit's values until the output falls in that window. Every station uses the same value and
+  the same printed diffuser.
+- The photodiode responds to 400-1100 nm and its diffuser has no measured cosine response, so the
+  result is an **index, not absolute irradiance**. The channel keeps the `W/m2` unit of the data
+  model; it must be shown as relative and never compared with a pyranometer.
+- Comparable scale: during co-location one station is the reference (scale 1). Each other node's
+  `irradiance_wm2_per_mv` is the reference value times the ratio of both outputs, averaged between
+  10:00 and 15:00 on clear days.
+- Validation: at least three clear days, spread between stations within 10 % in that window, zero
+  reading at night below 20 mV, and no saturated sample.
+
+### Leaf wetness (GPIO32): a witness plate
+
+The raindrop board with its LM393 module detects water between two copper combs. It is **not a
+leaf wetness sensor**: it has no coating, no leaf-like thermal mass and no factory calibration.
+What it reports is how wet a witness plate is.
+
+- Wiring: module at 3.3 V, analogue output to GPIO32 through 1k and 100 nF. The comparator output
+  is not used. The module stays in the box; only the plate goes outside.
+- Mounting: 45 degrees, facing south (away from the midday sun), 30 cm above the ground or at crop
+  height, open sky, away from the box and the shield. Same for every station.
+- Calibration: dry plate and plate under a water film, into `leaf_wetness_dry_mv` and
+  `leaf_wetness_wet_mv`.
+- Interpretation: the useful quantity is **duration above a threshold**, set at 30 % until
+  checked. No fungal risk is derived from it.
+- Validation: 20 visual observations (dry, dew, drizzle, rain) with the plate read at the same
+  time; at least 90 % agreement on wet or dry. Below that, the channel is reported as rain
+  presence only. Clean monthly and replace when the dry reading drifts by more than 10 %: the
+  combs corrode because they are always powered.
+
+### Soil water potential (GPIO33)
+
+The MCP23017 is only the **excitation switch**. The measurement is made by the ESP32's ADC1.
+
+```
+ MCP23017                                        MCP23017
+  GPA0 ----[ 10k 1% ]----+----[ gypsum block ]---- GPA1
+                         |
+                      [ 1k ]
+                         |
+                      GPIO33 (ESP32 ADC1)        no capacitor here
+```
+
+| Step | GPA0 | GPA1 | Read by the ADC |
+|---|---|---|---|
+| 1, forward | 3.3 V | 0 V | `Vf = 3.3 * Rb / (Rb + 10k)` |
+| 2, reverse | 0 V | 3.3 V | `Vr = 3.3 * 10k / (Rb + 10k)` |
+| 3, idle | 0 V | 0 V | nothing: no current through the block |
+
+- Each step is an I2C write to OLATA followed by 16 averaged conversions. Both polarities last
+  about the same, so the net charge is close to zero rather than exactly zero.
+- Check: `Vf + Vr` must equal the supply within 15 %, or the reading is refused.
+- Value: `mV = (Vf + 3300 - Vr) / 2` and `Rb = 10k * mV / (3300 - mV)`. The firmware then applies
+  `soil_potential_kpa_per_mv * mV + soil_potential_offset_kpa`.
+- That line is an approximation: a gypsum block is not linear and hand-made blocks differ. Until
+  each block is fitted the channel ranks drier and wetter, and **its kPa are not measurements**.
+- Useful range: `Rb` from 0.5k to 100k (157 to 3000 mV). Outside it the ADC is not accurate.
+- Validation: each block from saturated to air dry, weighing the pot, at least six points;
+  repeated readings at constant moisture must not drift by more than 5 % in 24 h.
+- Without the MCP23017 (`soil_potential_ac=0`) GPA0 becomes 3.3 V and GPA1 becomes GND. Current
+  then flows one way and the block polarises: useful for trials of days, not for a season.
+
+## Validation status
+
+"Tested in software" means host tests against scripted buses and simulated chips. It says nothing
+about a wired board.
+
+| Part | Software | On a board | In the field |
+|---|---|---|---|
+| Drivers of every sensor | yes | **no** | **no** |
+| LoRa link between two radios | simulated chip | **no** | **no** |
+| The four analogue front ends above | conversion only | **no** | **no** |
+| Power and autonomy | no | **no** | **no** |
+| Central on x86 | yes, container run | not applicable | **no** |
+| **Central on Orange Pi Zero 3 (ARM, 1 GB)** | image declares arm64, **never executed** | **no** | **no** |
+
+The Orange Pi is an integration risk of its own. Before depending on it: build and start the
+container on the board, receive 24 h of gateway frames, stay under 700 MB of memory and survive a
+power cut without losing the database. If any of these fails, the central moves to an x86 PC.
+
 ## Pin map (ESP32-WROOM-32)
 
 | GPIO | Use |
