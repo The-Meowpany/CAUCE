@@ -115,7 +115,7 @@ el documento de presupuesto.
 
 | Concepto | USD |
 |---|---|
-| 5 estaciones idénticas (4 instaladas, 1 prototipo y repuesto) | 1.471,95 |
+| 5 estaciones idénticas (4 de medición, 1 prototipo y repuesto) | 1.471,95 |
 | Nodo central: gateway y servidor (Orange Pi Zero 3) | 72,45 |
 | Placas de borneras, adaptadores de radio, cables de antena y componentes | 132,46 |
 | Tributos de importación | 640,45 |
@@ -124,9 +124,9 @@ el documento de presupuesto.
 | Herramientas e instrumental de prueba | 141,25 |
 | Impresora 3D, impresora y plastificadora | 559,31 |
 | Insumos: filamento, tinta, papel y vinilo | 182,13 |
-| Seis talleres: puestos de práctica reutilizables y materiales | 189,16 |
-| Transporte y alimentación del equipo | 223,52 |
-| Imprevistos | 201,59 |
+| Seis talleres: puestos de práctica reutilizables y materiales | 215,62 |
+| Transporte y alimentación del equipo | 197,04 |
+| Imprevistos | 201,61 |
 | **Total del proyecto** | **4.000,00** |
 
 Las bases limitan las herramientas y el equipamiento al 50 % del
@@ -137,9 +137,10 @@ organización patrocinadora no cobra gastos administrativos; las
 comisiones bancarias y de tarjeta salen de los imprevistos. La organización
 patrocinadora es El Abrojo. Los tributos
 de importación (USD 640,45 por el Decreto 50/2026, 60 % de cada envío, mínimo
-USD 20) están dentro de los USD 4.000. Todas las estaciones se
-instalan en la ciudad de Canelones; se llevan a los talleres y se prueban
-ahí, no queda una por escuela. Los seis talleres, en escuelas de verano y
+USD 20) están dentro de los USD 4.000. Las estaciones se
+colocan de forma temporal en patios de escuelas y lugares similares del
+municipio de Canelones para verificar su funcionamiento, en el mismo viaje
+del taller; ninguna queda en una escuela. Los seis talleres, en escuelas de verano y
 otros espacios, son abiertos y gratuitos; a quienes participan se los invita a sumarse al proyecto y a su
 organización en GitHub, y reciben stickers del proyecto y un certificado
 virtual de participación: después de participar se registran en la
