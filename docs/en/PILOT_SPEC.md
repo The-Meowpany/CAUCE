@@ -129,9 +129,10 @@ charges no administrative costs; bank and card fees come out of the
 contingency. Import taxes (USD 459.13 under Decreto 50/2026, 60 % of
 each parcel, at least USD 20) sit inside the USD 4,000. Workshops are open
 and free; participants are invited to join the project and its GitHub
-organisation, and get a certificate and project stickers. Nothing is
-outsourced: the team prints guides, certificates and stickers on its own
-printer, and the equipment stays with the project after the grant period. Execution runs
+organisation, and get project stickers and an online participation
+certificate: they register on the platform made by meowpany after taking
+part and sign a paper sheet, and the team checks one against the other.
+The team prints guides, signature sheets and stickers on its own printer, and the equipment stays with the project after the grant period. Execution runs
 until 2027-04-15; the final report is presented on 2027-04-22. There is no
 3D printer: a commercial radiation shield costs less than printing one.
 Gypsum blocks are made in-house. No physical interventions line: the
