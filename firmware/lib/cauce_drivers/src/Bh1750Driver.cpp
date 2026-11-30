@@ -18,20 +18,27 @@ Bh1750Driver::Bh1750Driver(hal::II2cBus& bus, hal::IClock& clock, const char* id
 
 bool Bh1750Driver::configure() {
   const uint8_t on = static_cast<uint8_t>(Register::PowerOn);
-  if (!bus_.writeRegisters(address_, 0x00, &on, 1)) {
+  if (!bus_.writeBytes(address_, &on, 1)) {
     lastStatus_ = SensorStatus::BusError;
     return false;
   }
   const uint8_t reset = static_cast<uint8_t>(Register::Reset);
-  if (!bus_.writeRegisters(address_, 0x00, &reset, 1)) {
+  if (!bus_.writeBytes(address_, &reset, 1)) {
     lastStatus_ = SensorStatus::BusError;
     return false;
   }
   clock_.sleepMs(5);
+  // The default measurement time tops out at 54,612 lx and full sun is about twice that.
+  const uint8_t timeHigh = static_cast<uint8_t>(0x40 | (kMeasurementTime >> 5));
+  const uint8_t timeLow = static_cast<uint8_t>(0x60 | (kMeasurementTime & 0x1F));
+  if (!bus_.writeBytes(address_, &timeHigh, 1) || !bus_.writeBytes(address_, &timeLow, 1)) {
+    lastStatus_ = SensorStatus::BusError;
+    return false;
+  }
   // High-resolution continuous at 1 lx. Mode2 would give 0.5 lx but saturates an outdoor node
   // far earlier, and 1 lx is already finer than the +/-20 % the sensor actually holds.
   const uint8_t mode = static_cast<uint8_t>(Register::ContinuousHighRes);
-  if (!bus_.writeRegisters(address_, 0x00, &mode, 1)) {
+  if (!bus_.writeBytes(address_, &mode, 1)) {
     lastStatus_ = SensorStatus::BusError;
     return false;
   }
@@ -51,7 +58,7 @@ bool Bh1750Driver::begin() {
 
 bool Bh1750Driver::readRaw(uint16_t& outRaw) {
   uint8_t buffer[2] = {0, 0};
-  if (!bus_.readRegisters(address_, 0x00, buffer, 2)) {
+  if (!bus_.readBytes(address_, buffer, 2)) {
     lastStatus_ = SensorStatus::BusError;
     return false;
   }
@@ -86,7 +93,8 @@ bool Bh1750Driver::read(Variable variable, Reading& outReading) {
   // The datasheet's own conversion for high-resolution mode. The subtraction is the dark
   // current the part expects to be compensated away; it is what keeps a reading at night near
   // zero instead of sitting at a small positive floor that would never trigger anything.
-  const float lux = static_cast<float>(raw) / 1.2f;
+  const float lux = static_cast<float>(raw) / 1.2f *
+                    (static_cast<float>(kDefaultMeasurementTime) / kMeasurementTime);
   lastLux_ = lux;
   outReading.ok = true;
   outReading.status = SensorStatus::Ok;

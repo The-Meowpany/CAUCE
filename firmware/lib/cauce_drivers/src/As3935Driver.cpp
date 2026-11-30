@@ -9,6 +9,7 @@ namespace {
 constexpr uint8_t kRegAfeGain = 0x00;
 constexpr uint8_t kRegInterrupt = 0x03;
 constexpr uint8_t kRegDistance = 0x07;
+constexpr uint8_t kRegTuning = 0x08;
 constexpr uint8_t kRegPresetDefault = 0x3C;
 constexpr uint8_t kRegCalibRco = 0x3D;
 constexpr uint8_t kDirectCommand = 0x96;
@@ -20,11 +21,14 @@ constexpr uint8_t kIntNoise = 0x01;
 constexpr uint8_t kIntDisturber = 0x04;
 constexpr uint8_t kIntLightning = 0x08;
 constexpr uint8_t kMaskDisturber = 0x20;
+constexpr uint8_t kDisplaySrco = 0x40;
+constexpr uint32_t kSettleMs = 2;
 
 }  // namespace
 
-As3935Driver::As3935Driver(hal::II2cBus& bus, const char* id, bool indoor, uint8_t address)
-    : bus_(bus), address_(address), indoor_(indoor) {
+As3935Driver::As3935Driver(hal::II2cBus& bus, hal::IClock& clock, const char* id, bool indoor,
+                           uint8_t address)
+    : bus_(bus), clock_(clock), address_(address), indoor_(indoor) {
   copyString(metadata_.id, sizeof(metadata_.id), id);
   copyString(metadata_.model, sizeof(metadata_.model), "AS3935");
   metadata_.variables[0] = Variable::LightningStrikes;
@@ -48,8 +52,15 @@ bool As3935Driver::begin() {
   }
   // Restore defaults, then calibrate the internal RC oscillators. Without the calibration the
   // timing of the signal validation drifts and the strike/disturber classification degrades.
+  uint8_t tuning = 0;
   if (!writeRegister(kRegPresetDefault, kDirectCommand) ||
-      !writeRegister(kRegCalibRco, kDirectCommand)) {
+      !writeRegister(kRegCalibRco, kDirectCommand) || !readRegister(kRegTuning, tuning) ||
+      !writeRegister(kRegTuning, static_cast<uint8_t>(tuning | kDisplaySrco))) {
+    lastStatus_ = SensorStatus::BusError;
+    return false;
+  }
+  clock_.sleepMs(kSettleMs);
+  if (!writeRegister(kRegTuning, static_cast<uint8_t>(tuning & ~kDisplaySrco))) {
     lastStatus_ = SensorStatus::BusError;
     return false;
   }
@@ -80,6 +91,8 @@ SensorStatus As3935Driver::health() {
 void As3935Driver::service() {
   if (!pending_ || !configured_) return;
   pending_ = false;
+  // The cause register is not valid until 2 ms after the IRQ rises.
+  clock_.sleepMs(kSettleMs);
   uint8_t cause = 0;
   if (!readRegister(kRegInterrupt, cause)) {
     lastStatus_ = SensorStatus::BusError;

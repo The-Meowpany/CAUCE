@@ -420,7 +420,8 @@ void test_pilot_as3935_counts_strikes_and_reports_the_nearest() {
   hal::ScriptedI2cBus bus;
   hal::RegisterFileDevice device;
   bus.attach(As3935Driver::kDefaultAddress, &device);
-  As3935Driver lightning(bus, "AS3935-1", false);
+  hal::ManualClock clock(kEpoch);
+  As3935Driver lightning(bus, clock, "AS3935-1", false);
   TEST_ASSERT_TRUE(lightning.begin());
   // Outdoor gain in bits 5:1 of register 0, disturbers masked.
   TEST_ASSERT_EQUAL_HEX8(0x0E << 1, device.getRegister(0x00));
@@ -455,7 +456,8 @@ void test_pilot_as3935_ignores_service_without_an_interrupt() {
   hal::ScriptedI2cBus bus;
   hal::RegisterFileDevice device;
   bus.attach(As3935Driver::kDefaultAddress, &device);
-  As3935Driver lightning(bus, "AS3935-1", false);
+  hal::ManualClock clock(kEpoch);
+  As3935Driver lightning(bus, clock, "AS3935-1", false);
   lightning.begin();
   device.setRegister(0x03, 0x08);
   device.setRegister(0x07, 5);

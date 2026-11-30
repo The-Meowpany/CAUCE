@@ -14,12 +14,14 @@ constexpr uint8_t kCsHigh = HIGH;
 
 }  // namespace
 
-Esp32SpiBus::Esp32SpiBus(uint32_t frequencyHz, SPIClass& spi)
-    : spi_(spi), frequencyHz_(frequencyHz) {}
+Esp32SpiBus::Esp32SpiBus(uint32_t frequencyHz, uint8_t csPin, SPIClass& spi)
+    : spi_(spi), frequencyHz_(frequencyHz), csPin_(csPin) {}
 
 bool Esp32SpiBus::begin(int sckPin, int misoPin, int mosiPin, int ssPin) {
   // Negative pins mean "the board default", which is what the ESP32 wants for a hat on the
   // standard header. Passing explicit pins is for a node with the radio somewhere unusual.
+  ::digitalWrite(csPin_, kCsHigh);
+  ::pinMode(csPin_, OUTPUT);
   spi_.begin(sckPin, misoPin, mosiPin, ssPin);
   // A host failure is worth knowing about: the ESP32 reports `SPISettings` problems through
   // the return value of `spi_.begin` on some cores and silently on others, and a node with a
@@ -32,11 +34,13 @@ void Esp32SpiBus::beginTransaction() {
   if (!started_) return;
   if (inTransaction_) return;
   spi_.beginTransaction(SPISettings(frequencyHz_, MSBFIRST, SPI_MODE0));
+  ::digitalWrite(csPin_, kCsLow);
   inTransaction_ = true;
 }
 
 void Esp32SpiBus::endTransaction() {
   if (!inTransaction_) return;
+  ::digitalWrite(csPin_, kCsHigh);
   spi_.endTransaction();
   inTransaction_ = false;
 }

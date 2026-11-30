@@ -176,21 +176,52 @@ void test_the_driver_declares_the_wind_variable() {
 // BH1750
 // ---------------------------------------------------------------------------
 
+// Opcodes, not registers: the part takes one byte per write and 0x00 powers it down.
+class OpcodeBh1750 final : public hal::ScriptedI2cDevice {
+ public:
+  uint16_t raw = 0;
+  bool measuring = false;
+  uint8_t time = 69;
+  void writeRegister(uint8_t reg, const uint8_t*, size_t) override { opcode(reg); }
+  bool readRegister(uint8_t reg, uint8_t* buffer, size_t length) override {
+    opcode(reg);
+    return readRaw(buffer, length);
+  }
+  bool writeRaw(const uint8_t* data, size_t length) override {
+    if (length > 0) opcode(data[0]);
+    return length == 1;
+  }
+  bool readRaw(uint8_t* buffer, size_t length) override {
+    const uint16_t value = measuring ? raw : 0;
+    if (length > 0) buffer[0] = static_cast<uint8_t>(value >> 8);
+    if (length > 1) buffer[1] = static_cast<uint8_t>(value & 0xFF);
+    return length == 2;
+  }
+
+ private:
+  void opcode(uint8_t op) {
+    if (op == 0x00) measuring = false;
+    if (op == 0x10) measuring = true;
+    if ((op & 0xF8) == 0x40) time = static_cast<uint8_t>((time & 0x1F) | ((op & 0x07) << 5));
+    if ((op & 0xE0) == 0x60) time = static_cast<uint8_t>((time & 0xE0) | (op & 0x1F));
+  }
+};
+
 void test_the_bh1750_converts_using_the_datasheet_divisor() {
   hal::ScriptedI2cBus bus;
-  hal::RegisterFileDevice dev;
+  OpcodeBh1750 dev;
   bus.attach(Bh1750Driver::kDefaultAddress, &dev);
   hal::ManualClock clock;
   Bh1750Driver driver(bus, clock, "LIGHT-1");
 
   TEST_ASSERT_TRUE(driver.begin());
-  const uint16_t raw = 300;
-  const uint8_t bytes[2] = {static_cast<uint8_t>(raw >> 8), static_cast<uint8_t>(raw & 0xFF)};
-  dev.setRegistersFromBytes(0x00, bytes, 2);
+  TEST_ASSERT_TRUE(dev.measuring);
+  TEST_ASSERT_EQUAL_UINT8(Bh1750Driver::kMeasurementTime, dev.time);
+  dev.raw = 300;
 
   Reading r;
   TEST_ASSERT_TRUE(driver.read(Variable::Light, r));
-  TEST_ASSERT_FLOAT_WITHIN(0.5f, 250.0f, r.value);
+  TEST_ASSERT_FLOAT_WITHIN(0.5f, 250.0f * 69.0f / 31.0f, r.value);
 }
 
 void test_the_bh1750_refuses_a_missing_device() {
