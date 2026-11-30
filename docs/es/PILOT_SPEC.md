@@ -20,9 +20,11 @@ de datos · 1 esquema de calibración · 1 sistema de almacenamiento local ·
 
 Regla de oro: **el nodo nunca depende del gateway para medir.**
 
-Regla de compra: **ningún componente se compra en cantidad hasta que
-el prototipo supere la aceptación**: el prototipo es una estación
-entera, así que cada tipo de sensor se valida antes del lote.
+Regla de compra: se hace un solo pedido por vendedor, porque un segundo
+pedido vuelve a pagar el mínimo de importación. **Ninguna estación se
+instala hasta que el prototipo supere la aceptación**: el prototipo es una
+estación entera, así que cada tipo de sensor se valida antes de
+instalar, y queda de repuesto.
 
 Cadena causal del proyecto:
 **medir → validar → calibrar → conservar → transmitir → comparar →
@@ -88,7 +90,7 @@ Misol · sonda capacitiva de humedad de suelo, bloque de yeso artesanal
 MCP23017) y DS18B20 (temperatura de suelo) · placa de mojado foliar ·
 DS3231 (±2 ppm; jerarquía NTP > DS3231 > interno) · microSD 32 GB (archivo
 CSV) · panel 20 W, batería 12 V 7 Ah, controlador de carga PWM, DC-DC,
-fusible, TVS · caja estanca con prensaestopas · antena 915 MHz · escudo de
+fusible, diodo en serie · caja estanca con prensaestopas · antena 915 MHz · escudo de
 radiación comercial de ABS + mástil (protocolo de instalación a 2 m,
 práctica OMM). 22 variables por estación. La primera estación armada es
 el prototipo que tiene que superar la sección 8.
@@ -103,24 +105,27 @@ probados en host contra buses simulados y todavía no corrieron en placa.
 
 ## 5. Costo por estación
 
-Menores precios encontrados el 21/11/2026: AliExpress con envío a Uruguay
+Precios encontrados el 21 y el 30/11/2026: AliExpress con envío a Uruguay
 para la electrónica, comercios locales para lo pesado o lo que localmente
 es más barato (batería, panel, caño, caja, antena), al tipo de cambio
-vendedor del BROU de $U 41,95: USD 291,70 por estación, con el detalle en
+vendedor del BROU de $U 41,95: USD 294,39 por estación, con el detalle en
 el documento de presupuesto.
 
 ## 6. Presupuesto (USD 4.000, Fondo Juventudes en Acción Climática 2026-2027)
 
 | Concepto | USD |
 |---|---|
-| 4 estaciones idénticas | 1.166,80 |
+| 5 estaciones idénticas (4 instaladas, 1 prototipo y repuesto) | 1.471,95 |
 | Nodo central: gateway y servidor (Orange Pi Zero 3) | 72,45 |
-| Herramientas, instrumental de prueba, impresora, placas de borneras para ESP32 y adaptadores (precio pendiente) | 291,77 |
-| Tributos de importación del equipamiento | 459,13 |
-| Materiales e insumos (instalación, armado, tinta, papel, vinilo) | 296,81 |
-| Talleres: boletos de los jóvenes que presentan en el cierre del fondo | 66,20 |
-| Transporte y viáticos (boletos y alimentación del equipo, entrega de envíos) | 1.226,98 |
-| Imprevistos | 419,86 |
+| Placas de borneras, adaptadores de radio, cables de antena y componentes | 132,46 |
+| Tributos de importación | 640,45 |
+| Entrega de envíos | 75,00 |
+| Materiales de armado e instalación | 110,73 |
+| Herramientas e instrumental de prueba | 141,25 |
+| Impresora 3D, impresora y plastificadora | 559,31 |
+| Insumos: filamento, tinta, papel y vinilo | 270,13 |
+| Transporte y alimentación del equipo | 250,00 |
+| Imprevistos | 276,27 |
 | **Total del proyecto** | **4.000,00** |
 
 Las bases limitan las herramientas y el equipamiento al 50 % del
@@ -129,7 +134,7 @@ producto del proyecto, como las plantas en un proyecto de huerta, y no
 cuentan para ese tope; la nota al fondo pide confirmar este criterio. La
 organización patrocinadora no cobra gastos administrativos; las
 comisiones bancarias y de tarjeta salen de los imprevistos. Los tributos
-de importación (USD 459,13 por el Decreto 50/2026, 60 % de cada envío, mínimo
+de importación (USD 640,45 por el Decreto 50/2026, 60 % de cada envío, mínimo
 USD 20) están dentro de los USD 4.000. Los talleres son abiertos y
 gratuitos; a quienes participan se los invita a sumarse al proyecto y a su
 organización en GitHub, y reciben stickers del proyecto y un certificado
@@ -139,8 +144,8 @@ contrasta ambos registros. El equipo imprime guías, planillas de firma y
 stickers con su propia impresora, y el equipamiento queda en el proyecto al terminar el
 período.
 La ejecución termina el 15/04/2027 y el informe final se presenta el
-22/04/2027. No hay impresora 3D: un escudo de radiación comercial cuesta
-menos que imprimirlo. Los bloques de yeso se fabrican en el proyecto. Sin
+22/04/2027. La impresora 3D hace soportes, difusores y piezas para
+talleres; el escudo de radiación se compra. Los bloques de yeso se fabrican en el proyecto. Sin
 línea de intervenciones físicas: el proyecto genera evidencia para evaluar
 medidas, no las ejecuta.
 
