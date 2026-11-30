@@ -14,7 +14,7 @@ environmental records through the pilot period.
 
 ## 2. Frozen scope
 
-5 nodes: 4 identical stations + 1 central node (gateway and server) · 1 CAUCE-Node carrier PCB · 1 data
+5 nodes: 4 identical stations + 1 central node (gateway and server) · 1 off-the-shelf ESP32 terminal board per station · 1 data
 protocol · 1 calibration scheme · 1 local storage system · 1 LoRa
 point-to-point link · 1 central API · 1 microclimate viewer.
 
@@ -113,11 +113,11 @@ panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
 |---|---|
 | 4 identical stations | 1,166.80 |
 | Central node: gateway and server (Orange Pi Zero 3) | 72.45 |
-| Tools, test instruments, printer, CAUCE-Node boards | 266.77 |
-| Import taxes on the equipment | 479.13 |
+| Tools, test instruments, printer, ESP32 terminal boards and adapters (price pending) | 291.77 |
+| Import taxes on the equipment | 459.13 |
 | Materials and supplies (installation, assembly, ink, paper, vinyl) | 296.81 |
 | Workshops: fares for the youths presenting at the fund's closing event | 66.20 |
-| Transport and subsistence (team fares, meals, parcel delivery) | 1,231.98 |
+| Transport and subsistence (team fares, meals, parcel delivery) | 1,226.98 |
 | Contingency | 419.86 |
 | **Project total** | **4,000.00** |
 
@@ -126,7 +126,7 @@ the central node and their components are the project's product, the way
 plants are in a garden project, and do not count towards it; the note to
 the fund asks it to confirm this reading. The sponsoring organisation
 charges no administrative costs; bank and card fees come out of the
-contingency. Import taxes (USD 479.13 under Decreto 50/2026, 60 % of
+contingency. Import taxes (USD 459.13 under Decreto 50/2026, 60 % of
 each parcel, at least USD 20) sit inside the USD 4,000. Workshops are open
 and free; participants are invited to join the project and its GitHub
 organisation, and get a certificate and project stickers. Nothing is
