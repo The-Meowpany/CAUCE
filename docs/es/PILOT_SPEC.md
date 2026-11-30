@@ -92,7 +92,7 @@ DS3231 (±2 ppm; jerarquía NTP > DS3231 > interno) · microSD 32 GB (archivo
 CSV) · panel 20 W, batería 12 V 7 Ah, controlador de carga PWM, DC-DC,
 fusible, diodo en serie · caja estanca con prensaestopas · antena 915 MHz · escudo de
 radiación comercial de ABS + mástil (protocolo de instalación a 2 m,
-práctica OMM). 22 variables por estación. La primera estación armada es
+práctica OMM). 21 variables por estación. La primera estación armada es
 el prototipo que tiene que superar la sección 8.
 
 El LTR390 reemplaza al VEML6075, que Vishay discontinuó: da el índice UV
@@ -132,7 +132,8 @@ el documento de presupuesto.
 Las bases limitan las herramientas y el equipamiento al 50 % del
 proyecto. Las estaciones, el nodo central y sus componentes son el
 producto del proyecto, como las plantas en un proyecto de huerta, y no
-cuentan para ese tope; la nota al fondo pide confirmar este criterio. La
+cuentan para ese tope. Las bases no lo dicen, así que no se compra nada antes
+de que el fondo lo confirme. La
 organización patrocinadora no cobra gastos administrativos; las
 comisiones bancarias y de tarjeta salen de los imprevistos. La organización
 patrocinadora es El Abrojo. Los tributos
