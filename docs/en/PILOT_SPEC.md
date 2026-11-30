@@ -112,7 +112,7 @@ panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
 
 | Item | USD |
 |---|---|
-| 5 identical stations (4 installed, 1 prototype and spare) | 1,471.95 |
+| 5 identical stations (4 measuring, 1 prototype and spare) | 1,471.95 |
 | Central node: gateway and server (Orange Pi Zero 3) | 72.45 |
 | ESP32 terminal boards, radio adapters, antenna cables, passives | 132.46 |
 | Import taxes | 640.45 |
@@ -121,9 +121,9 @@ panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
 | Tools and test instruments | 141.25 |
 | 3D printer, printer and laminator | 559.31 |
 | Supplies: filament, ink, paper, vinyl | 182.13 |
-| Six workshops: reusable practice benches and materials | 189.16 |
-| Team transport and meals | 223.52 |
-| Contingency | 201.59 |
+| Six workshops: reusable practice benches and materials | 215.62 |
+| Team transport and meals | 197.04 |
+| Contingency | 201.61 |
 | **Project total** | **4,000.00** |
 
 The call caps tools and equipment at 50 % of the project. The stations,
@@ -133,8 +133,9 @@ the fund asks it to confirm this reading. The sponsoring organisation
 charges no administrative costs; bank and card fees come out of the
 contingency. The sponsoring organisation is El Abrojo. Import taxes (USD 640.45 under Decreto 50/2026, 60 % of
 each parcel, at least USD 20) sit inside the USD 4,000. The stations are
-all installed in the town of Canelones; they are taken to the workshops
-and tried out there, not left one per school. The six workshops, in summer
+set up temporarily in school yards and similar places in the municipality
+of Canelones to verify that they work, on the same trip as the workshop;
+none stays at a school. The six workshops, in summer
 schools and similar places, are open and free; participants are invited to join the project and its GitHub
 organisation, and get project stickers and an online participation
 certificate: they register on the platform made by meowpany after taking
