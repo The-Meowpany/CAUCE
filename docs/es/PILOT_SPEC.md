@@ -132,9 +132,11 @@ comisiones bancarias y de tarjeta salen de los imprevistos. Los tributos
 de importación (USD 459,13 por el Decreto 50/2026, 60 % de cada envío, mínimo
 USD 20) están dentro de los USD 4.000. Los talleres son abiertos y
 gratuitos; a quienes participan se los invita a sumarse al proyecto y a su
-organización en GitHub, y reciben un certificado y stickers del proyecto.
-Nada se terceriza: el equipo imprime guías, certificados y stickers con
-su propia impresora, y el equipamiento queda en el proyecto al terminar el
+organización en GitHub, y reciben stickers del proyecto y un certificado
+virtual de participación: después de participar se registran en la
+plataforma hecha por meowpany y firman una planilla en papel, y el equipo
+contrasta ambos registros. El equipo imprime guías, planillas de firma y
+stickers con su propia impresora, y el equipamiento queda en el proyecto al terminar el
 período.
 La ejecución termina el 15/04/2027 y el informe final se presenta el
 22/04/2027. No hay impresora 3D: un escudo de radiación comercial cuesta
