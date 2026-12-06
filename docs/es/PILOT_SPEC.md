@@ -119,18 +119,19 @@ el documento de presupuesto.
 
 | Concepto | USD |
 |---|---|
-| 5 estaciones idénticas (4 de medición, 1 prototipo y repuesto) | 1.471,95 |
+| 4 estaciones idénticas de medición (la primera es el prototipo; sin repuesto) | 1.178,59 |
 | Nodo central: gateway y servidor (Orange Pi Zero 3) | 72,45 |
-| Placas de borneras, adaptadores de radio, cables de antena y componentes | 132,46 |
-| Tributos de importación | 640,45 |
+| Placas de borneras, adaptadores de radio, cables de antena y componentes | 130,68 |
+| Tributos de importación | 542,15 |
 | Entrega de envíos | 75,00 |
 | Materiales de armado e instalación | 110,73 |
 | Herramientas e instrumental de prueba | 141,25 |
-| Impresora 3D, impresora y plastificadora | 559,31 |
-| Insumos: filamento, tinta, papel y vinilo | 182,13 |
+| Impresora 3D y plastificadora | 463,79 |
+| Insumos: filamento, papel y vinilo | 138,13 |
 | Seis talleres: puestos de práctica reutilizables y materiales | 215,62 |
 | Transporte y alimentación del equipo | 197,04 |
-| Imprevistos | 201,61 |
+| Gastos administrativos exigidos por El Abrojo | 600,00 |
+| Imprevistos | 134,57 |
 | **Total del proyecto** | **4.000,00** |
 
 Las bases limitan las herramientas y el equipamiento al 50 % del
@@ -138,10 +139,12 @@ proyecto. Las estaciones, el nodo central y sus componentes son el
 producto del proyecto, como las plantas en un proyecto de huerta, y no
 cuentan para ese tope. Las bases no lo dicen, así que no se compra nada antes
 de que el fondo lo confirme. La
-organización patrocinadora no cobra gastos administrativos; las
-comisiones bancarias y de tarjeta salen de los imprevistos. La organización
+organización patrocinadora exige USD 600 de gastos administrativos, el 15 %,
+el máximo que permiten las bases; para pagarlos se quitaron la estación de
+repuesto y la impresora de papel. Las comisiones bancarias y de tarjeta
+salen de los imprevistos. La organización
 patrocinadora es El Abrojo. Los tributos
-de importación (USD 640,45 por el Decreto 50/2026, 60 % de cada envío, mínimo
+de importación (USD 542,15 por el Decreto 50/2026, 60 % de cada envío, mínimo
 USD 20) están dentro de los USD 4.000. Las estaciones se
 colocan de forma temporal en patios de escuelas y lugares similares del
 municipio de Canelones para verificar su funcionamiento, en el mismo viaje
@@ -150,8 +153,8 @@ otros espacios, son abiertos y gratuitos; a quienes participan se los invita a s
 organización en GitHub, y reciben stickers del proyecto y un certificado
 virtual de participación: después de participar se registran en la
 plataforma hecha por meowpany y firman una planilla en papel, y el equipo
-contrasta ambos registros. El equipo imprime guías, planillas de firma y
-stickers con su propia impresora, y el equipamiento queda en el proyecto al terminar el
+contrasta ambos registros. Las guías, planillas de firma y stickers se
+imprimen fuera del proyecto, y el equipamiento queda en el proyecto al terminar el
 período.
 La ejecución termina el 15/04/2027 y el informe final se presenta el
 22/04/2027. La impresora 3D hace soportes, difusores y piezas para
