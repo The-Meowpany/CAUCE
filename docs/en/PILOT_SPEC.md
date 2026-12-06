@@ -115,26 +115,28 @@ panel, pipe, box, antenna), at the BROU selling rate of UYU 41.95: USD
 
 | Item | USD |
 |---|---|
-| 5 identical stations (4 measuring, 1 prototype and spare) | 1,471.95 |
+| 4 identical measuring stations (the first is the prototype; no spare) | 1,178.59 |
 | Central node: gateway and server (Orange Pi Zero 3) | 72.45 |
-| ESP32 terminal boards, radio adapters, antenna cables, passives | 132.46 |
-| Import taxes | 640.45 |
+| ESP32 terminal boards, radio adapters, antenna cables, passives | 130.68 |
+| Import taxes | 542.15 |
 | Parcel delivery | 75.00 |
 | Assembly and installation materials | 110.73 |
 | Tools and test instruments | 141.25 |
-| 3D printer, printer and laminator | 559.31 |
-| Supplies: filament, ink, paper, vinyl | 182.13 |
+| 3D printer and laminator | 463.79 |
+| Supplies: filament, paper, vinyl | 138.13 |
 | Six workshops: reusable practice benches and materials | 215.62 |
 | Team transport and meals | 197.04 |
-| Contingency | 201.61 |
+| Administrative costs required by El Abrojo | 600.00 |
+| Contingency | 134.57 |
 | **Project total** | **4,000.00** |
 
 The call caps tools and equipment at 50 % of the project. The stations,
 the central node and their components are the project's product, the way
 plants are in a garden project, and do not count towards it. The
 rules do not state this, so nothing is bought before the fund confirms it. The sponsoring organisation
-charges no administrative costs; bank and card fees come out of the
-contingency. The sponsoring organisation is El Abrojo. Import taxes (USD 640.45 under Decreto 50/2026, 60 % of
+requires USD 600 of administrative costs, 15 %, the most the call allows;
+to fit them the spare station and the paper printer were dropped. Bank and
+card fees come out of the contingency. The sponsoring organisation is El Abrojo. Import taxes (USD 542.15 under Decreto 50/2026, 60 % of
 each parcel, at least USD 20) sit inside the USD 4,000. The stations are
 set up temporarily in school yards and similar places in the municipality
 of Canelones to verify that they work, on the same trip as the workshop;
@@ -143,7 +145,7 @@ schools and similar places, are open and free; participants are invited to join 
 organisation, and get project stickers and an online participation
 certificate: they register on the platform made by meowpany after taking
 part and sign a paper sheet, and the team checks one against the other.
-The team prints guides, signature sheets and stickers on its own printer, and the equipment stays with the project after the grant period. Execution runs
+Guides, signature sheets and stickers are printed outside the project, and the equipment stays with the project after the grant period. Execution runs
 until 2027-04-15; the final report is presented on 2027-04-22. The 3D
 printer makes brackets, diffusers and workshop pieces; the radiation
 shield is bought.
