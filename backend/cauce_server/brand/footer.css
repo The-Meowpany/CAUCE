@@ -11,6 +11,8 @@
 }
 /* A short brand line where the footer begins, so it does not start as one more grey block. */
 .mp-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--brand) 40%, transparent) 35%, transparent 72%); }
+/* The same measure as base.css's .wrap, so the footer also works in an app that does not load base.css. */
+.mp-footer .wrap { width: min(100% - 40px, var(--max)); margin-inline: auto; }
 .mp-footer .grid { display: grid; grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
 .mp-footer .home { display: inline-flex; text-decoration: none; }
 
