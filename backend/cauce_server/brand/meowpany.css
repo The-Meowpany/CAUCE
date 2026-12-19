@@ -1,0 +1,7 @@
+/* The whole Meowpany kit in one stylesheet: link this one file from an app's layout. */
+@import "./fonts.css";
+@import "./tokens.css";
+@import "./base.css";
+@import "./motion.css";
+@import "./header.css";
+@import "./footer.css";

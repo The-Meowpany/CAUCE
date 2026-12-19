@@ -1,0 +1,37 @@
+/* The Meowpany header for apps: the same sticky, blurred bar as meowpany-web's Header.astro, with
+   the logo on the left, links with the pink underline that grows from the centre, and the actions
+   (theme switch, main button) on the right. Markup is in index.html. Needs tokens.css. */
+.mp-header { position: sticky; top: 0; z-index: 50; border-bottom: 1px solid var(--line); }
+.mp-header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: saturate(180%) blur(14px);
+}
+.mp-header .bar { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 64px; }
+.mp-header .home { display: inline-flex; align-items: center; gap: 0.6rem; text-decoration: none; flex: none; color: var(--muted); font-size: 0.86rem; font-weight: 600; }
+.mp-header .home img { display: block; height: 24px; width: auto; transition: transform 300ms var(--ease); }
+.mp-header .home:hover img { transform: rotate(-3deg); }
+/* The product's name beside the logo: "The Meowpany · SiteDock". */
+.mp-header .product { padding-left: 0.6rem; border-left: 1px solid var(--line-strong); color: var(--ink); font-family: var(--font-display); font-weight: 700; font-size: 1rem; }
+.mp-header nav ul { display: flex; gap: 0.25rem; list-style: none; margin: 0; padding: 0; }
+.mp-header nav a {
+  position: relative; display: inline-flex; align-items: center; min-height: 38px; padding: 0 0.85rem;
+  color: var(--muted); text-decoration: none; font-size: 0.94rem; font-weight: 550; white-space: nowrap; transition: color 150ms;
+}
+.mp-header nav a::after {
+  content: ""; position: absolute; left: 0.85rem; right: 0.85rem; bottom: 4px; height: 2px; border-radius: 2px;
+  background: var(--brand); transform: scaleX(0); transition: transform 250ms var(--ease);
+}
+.mp-header nav a:hover, .mp-header nav a[aria-current="page"] { color: var(--ink); }
+.mp-header nav a:hover::after, .mp-header nav a[aria-current="page"]::after { transform: scaleX(1); }
+.mp-header .end { display: flex; align-items: center; gap: 0.5rem; }
+.mp-theme { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink-2); cursor: pointer; transition: border-color 150ms, color 150ms; }
+.mp-theme:hover { color: var(--primary); border-color: var(--brand-line); }
+.mp-theme svg { width: 18px; height: 18px; }
+@media (max-width: 760px) {
+  .mp-header nav { display: none; }
+}
+
+/* An inline logo (SVG inside .mp-logo, as SiteDock's MeowpanyWordmark renders it): the height is
+   set on the span and the SVG follows. */
+.mp-logo { display: inline-flex; align-items: center; }
+.mp-logo > svg { display: block; height: 100%; width: auto; }

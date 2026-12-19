@@ -28,18 +28,74 @@ FOOTER_LABELS = {
 }
 
 
+# The Meowpany look, shared with every Meowpany app: fonts, tokens and the footer model come from
+# the kit in cauce_server/brand (copied from meowpany-web/brand), served by the central itself at
+# /brand so a dashboard on a network with no internet still gets them.
+BRAND_HEAD = ('<link rel="stylesheet" href="/brand/fonts.css">'
+              '<link rel="stylesheet" href="/brand/tokens.css">'
+              '<link rel="stylesheet" href="/brand/footer.css">'
+              '<link rel="icon" href="/brand/logo/mark.svg">')
+
+# Rules every CAUCE page adds on top of the kit, inside its one style block.
+BRAND_CSS = (
+    # The kit's tokens default to the light scheme; CAUCE's pages are dark.
+    ":root{color-scheme:dark}"
+    ".mp-footer{margin-top:2.5rem;font-family:var(--font)}"
+    ".mp-footer .wrap{width:min(100% - 40px,var(--max));margin-inline:auto}"
+    ".mp-footer .wordmark{display:block;width:114px;height:25px;"
+    "background:url(/brand/logo/wordmark.svg) left center/contain no-repeat}")
+
+MEOWPANY_LABELS = {
+    "en": {"blurb": "CAUCE is built and kept by The Meowpany, a software engineering studio in Uruguay.",
+           "studio": "The Meowpany", "website": "Website", "about": "About", "contact": "Contact",
+           "made_with": "Carefully assembled by humans at", "home": "/en/", "about_path": "/en/about/",
+           "contact_path": "/en/contact/", "nav": "CAUCE"},
+    "es": {"blurb": "CAUCE lo construye y mantiene The Meowpany, un estudio de ingeniería de software de Uruguay.",
+           "studio": "The Meowpany", "website": "Sitio web", "about": "Nosotros", "contact": "Contacto",
+           "made_with": "Cuidadosamente desarrollado por humanos en", "home": "/", "about_path": "/nosotros/",
+           "contact_path": "/contacto/", "nav": "CAUCE"},
+    "pt": {"blurb": "O CAUCE é construído e mantido pela The Meowpany, um estúdio de engenharia de software do Uruguai.",
+           "studio": "The Meowpany", "website": "Site", "about": "Sobre", "contact": "Contato",
+           "made_with": "Cuidadosamente desenvolvido por humanos na", "home": "/", "about_path": "/nosotros/",
+           "contact_path": "/contacto/", "nav": "CAUCE"},
+}
+
+_SITE = "https://meowpany.us.ci"
+
+
 def footer_html(code: str) -> str:
+    """The Meowpany footer model (meowpany-web/brand/footer.html), identical on every page."""
     labels = FOOTER_LABELS.get(code, FOOTER_LABELS["es"])
+    studio = MEOWPANY_LABELS.get(code, MEOWPANY_LABELS["es"])
     q = f"?lang={code}" if code in FOOTER_LABELS else ""
+    chevron = ('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
+               'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+               '<path d="m6 9 6 6 6-6"/></svg>')
+
+    def column(title: str, links: list[tuple[str, str]]) -> str:
+        items = "".join(f'<li><a href="{href}">{label}</a></li>' for label, href in links)
+        return (f'<details class="col" open><summary><h2>{title}</h2>{chevron}</summary>'
+                f'<nav aria-label="{title}"><ul>{items}</ul></nav></details>')
+
     return (
-        f"<footer class=\"mut\" style=\"margin-top:1.5rem;border-top:1px solid #223140;"
-        f"padding-top:.8rem\">{labels['legal']}: "
-        f"<a href=\"/legal/terms{q}\">{labels['terms']}</a> · "
-        f"<a href=\"/legal/privacy{q}\">{labels['privacy']}</a> · "
-        f"<a href=\"/legal/cookies{q}\">{labels['cookies']}</a> · "
-        f"<a href=\"/legal/refunds{q}\">{labels['refunds']}</a> · "
-        f"<a href=\"/system\">{labels['sys_status']}</a> · "
-        f"{LEGAL_VERSION}</footer>")
+        '<footer class="mp-footer"><div class="wrap grid">'
+        '<div class="brand">'
+        f'<a class="home" href="{_SITE}{studio["home"]}" aria-label="The Meowpany">'
+        '<span class="wordmark" role="img" aria-label="The Meowpany"></span></a>'
+        f'<p class="blurb">{studio["blurb"]}</p>'
+        f'<p class="reply">{labels["tagline"]}</p></div>'
+        + column(studio["nav"], [(labels["sys_status"], "/system"), (labels["terms"], f"/legal/terms{q}"),
+                                 (labels["privacy"], f"/legal/privacy{q}")])
+        + column(studio["studio"], [(studio["website"], _SITE + studio["home"]),
+                                    (studio["about"], _SITE + studio["about_path"]),
+                                    (studio["contact"], _SITE + studio["contact_path"])])
+        + '</div><div class="wrap legal"><div class="copy">'
+        f'<p class="cookies">{LEGAL_VERSION}</p></div><div class="end">'
+        f'<nav aria-label="{labels["legal"]}">'
+        f'<a href="/legal/cookies{q}">{labels["cookies"]}</a>'
+        f'<a href="/legal/refunds{q}">{labels["refunds"]}</a></nav></div></div>'
+        f'<div class="mp-made-by"><p>{studio["made_with"]} '
+        f'<a href="{_SITE}{studio["home"]}">The Meowpany</a></p></div></footer>')
 
 DOCS = {
     "terms": {
@@ -320,30 +376,32 @@ _LEGAL_PAGE = """<!DOCTYPE html>
 <html lang="{code}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{doctitle} — CAUCE</title>
+{brand_head}
 <style>
-body{margin:0;background:#0f1720;color:#e8eef4;font:15px/1.5 system-ui,sans-serif}
+{brand_css}
+body{margin:0;background:#1e1c20;color:#f7f6f7;font:15px/1.5 "Inter Variable",system-ui,sans-serif}
 main{max-width:860px;margin:0 auto;padding:1rem}
-h1{color:#39c2a7;letter-spacing:.06em;font-size:1.3rem}
-h2{color:#8aa0b4;font-size:1rem;margin:1.4rem 0 .4rem}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+h1{color:#d686a6;font-family:"Fira Sans","Inter Variable",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.5rem}
+h2{color:#a49da7;font-size:1rem;margin:1.4rem 0 .4rem}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
-a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
-.mut{color:#8aa0b4;font-size:.85rem}
-code,tt{background:#223140;border-radius:6px;padding:.05rem .35rem;font-size:.85em}
-:focus-visible{outline:2px solid #39c2a7;outline-offset:2px}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
+a{color:#ebbfd1;text-decoration:none}a:hover{text-decoration:underline}
+.mut{color:#a49da7;font-size:.85rem}
+code,tt{background:#36323a;border-radius:6px;padding:.05rem .35rem;font-size:.85em}
+:focus-visible{outline:2px solid #d686a6;outline-offset:2px}
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}}
-footer{margin-top:1.5rem;border-top:1px solid #223140;padding-top:.8rem}
 </style></head><body><main id="main">
 <p><a href="/">{back}</a></p>
 <h1>{doctitle}</h1>
 <p class="mut">v{version} · {effective_lbl}: {effective} · {updated_lbl}: {updated} · {status}</p>
 {body}
 <p class="mut">{disclaimer_legal}</p>
+</main>
 {site_footer}
-</main></body></html>"""
+</body></html>"""
 
 
 def _negotiate(request) -> tuple:
@@ -379,5 +437,7 @@ def legal_doc(slug: str, request: Request):
             .replace("{body}", lang["body"])
             .replace("{disclaimer_legal}",
                      html.escape(FOOTER_LABELS.get(code, FOOTER_LABELS["es"])["tagline"]))
-            .replace("{site_footer}", footer_html(code)))
+            .replace("{site_footer}", footer_html(code))
+            .replace("{brand_head}", BRAND_HEAD)
+            .replace("{brand_css}", BRAND_CSS))
     return HTMLResponse(page)

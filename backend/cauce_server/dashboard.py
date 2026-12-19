@@ -352,7 +352,8 @@ def _refresh_meta() -> str:
 def _with_legal(page: str, labels, code: str) -> str:
     page = page.replace("<main>", "<main id=\"main\">", 1)
     page = page.replace("{refresh_hint}", _refresh_hint(code))
-    page = page.replace("{base}", _BASE_CSS)
+    from .legal import BRAND_CSS
+    page = page.replace("{base}", _BASE_CSS + "\n" + BRAND_CSS)
     page = page.replace("</style>", _MOTION_CSS + "</style>", 1)
 
     # `count=1` and an unconditional strip afterwards: a template that forgot its token would
@@ -368,36 +369,23 @@ def _with_legal(page: str, labels, code: str) -> str:
         poll = _POLL_JS.replace("__REFRESH_SECONDS__",
                                 str(max(1, settings.dashboard_refresh_s)))
         page = page.replace("</body>", poll + _MOTION_JS + "</body>", 1)
-    return page.replace("</main>", _legal_footer(code) + "</main>")
+    from .legal import BRAND_HEAD
+    page = page.replace("</head>", BRAND_HEAD + "</head>", 1)
+    return page.replace("</main>", "</main>" + _legal_footer(code), 1)
 
 
-_BASE_CSS = """body{margin:0;background:#0f1720;color:#e8eef4;font:15px/1.45 system-ui,sans-serif}
+_BASE_CSS = """body{margin:0;background:#1e1c20;color:#f7f6f7;font:15px/1.45 "Inter Variable",system-ui,sans-serif}
 main{max-width:900px;margin:0 auto;padding:1rem}
-h1{color:#39c2a7;letter-spacing:.08em;font-size:1.5rem}
-h2{color:#8aa0b4;font-size:1.14rem;margin:1.6rem 0 .5rem}
-a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
-.mut{color:#8aa0b4;font-size:.85rem}
-:focus-visible{outline:2px solid #39c2a7;outline-offset:2px}
-input[type=checkbox]{accent-color:#39c2a7;width:1rem;height:1rem;vertical-align:-.15rem;padding:0}
+h1{color:#d686a6;font-family:"Fira Sans","Inter Variable",system-ui,sans-serif;font-weight:800;letter-spacing:-.01em;font-size:1.5rem}
+h2{color:#a49da7;font-family:"Fira Sans","Inter Variable",system-ui,sans-serif;font-weight:700;font-size:1rem;margin:1.4rem 0 .5rem}
+a{color:#ebbfd1;text-decoration:none}a:hover{text-decoration:underline}
+.mut{color:#a49da7;font-size:.85rem}
+:focus-visible{outline:2px solid #d686a6;outline-offset:2px}
+input[type=checkbox]{accent-color:#d686a6;width:1rem;height:1rem;vertical-align:-.15rem;padding:0}
 ::-webkit-scrollbar{height:8px;width:8px}
-::-webkit-scrollbar-track{background:#0f1720}
-::-webkit-scrollbar-thumb{background:#223140;border-radius:4px}
-*{scrollbar-width:thin;scrollbar-color:#223140 #0f1720}
-table.rules td:nth-child(6),table.rules th:nth-child(6),table.rules td:nth-child(7),table.rules th:nth-child(7){display:none}"""
-
-
-_BASE_CSS = """body{margin:0;background:#0f1720;color:#e8eef4;font:15px/1.45 system-ui,sans-serif}
-main{max-width:900px;margin:0 auto;padding:1rem}
-h1{color:#39c2a7;letter-spacing:.08em;font-size:1.2rem}
-h2{color:#8aa0b4;font-size:.95rem;margin:1.4rem 0 .5rem}
-a{color:#7cc4ff;text-decoration:none}a:hover{text-decoration:underline}
-.mut{color:#8aa0b4;font-size:.85rem}
-:focus-visible{outline:2px solid #39c2a7;outline-offset:2px}
-input[type=checkbox]{accent-color:#39c2a7;width:1rem;height:1rem;vertical-align:-.15rem;padding:0}
-::-webkit-scrollbar{height:8px;width:8px}
-::-webkit-scrollbar-track{background:#0f1720}
-::-webkit-scrollbar-thumb{background:#223140;border-radius:4px}
-*{scrollbar-width:thin;scrollbar-color:#223140 #0f1720}
+::-webkit-scrollbar-track{background:#1e1c20}
+::-webkit-scrollbar-thumb{background:#36323a;border-radius:4px}
+*{scrollbar-width:thin;scrollbar-color:#36323a #1e1c20}
 table.rules td:nth-child(6),table.rules th:nth-child(6),table.rules td:nth-child(7),table.rules th:nth-child(7){display:none}"""
 
 
@@ -418,7 +406,7 @@ _MOTION_CSS = """
   @keyframes cauce-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
   @keyframes cauce-pulse{0%,100%{opacity:.45}50%{opacity:1}}
   @keyframes cauce-sweep{from{opacity:.15;transform:translateY(14px)}to{opacity:1;transform:none}}
-  @keyframes cauce-flash{from{background:#39c2a7}to{background:transparent}}
+  @keyframes cauce-flash{from{background:#d686a6}to{background:transparent}}
 
   /* Staggered entrance. `--i` is set per element by the script, so rows arrive in order
      instead of all at once, which reads as the table assembling itself. */
@@ -457,9 +445,9 @@ _MOTION_CSS = """
   a{transition:color .15s}
   th{transition:background .15s,color .15s}
   tbody tr{transition:background .14s}
-  tbody tr:hover{background:#1e2f3d}
+  tbody tr:hover{background:#2e2a31}
   .stat{transition:transform .22s cubic-bezier(.34,1.4,.5,1),border-color .22s}
-  .stat:hover{transform:translateY(-3px);border-color:#39c2a7}
+  .stat:hover{transform:translateY(-3px);border-color:#d686a6}
   .card{transition:transform .22s cubic-bezier(.34,1.4,.5,1),border-color .22s}
   .card:hover{transform:translateY(-2px);border-color:#2b5560}
 
@@ -634,33 +622,33 @@ _PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 __REFRESH__<title>{title}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem;margin:.8rem 0}
-.stat{background:#182430;border-radius:12px;padding:.7rem .9rem}
+.stat{background:#252227;border-radius:12px;padding:.7rem .9rem}
 .stat .v{font-size:1.4rem;font-weight:600}
-.stat .u{color:#8aa0b4;font-size:.8rem}
+.stat .u{color:#a49da7;font-size:.8rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:.6rem}
-.card{background:#182430;border-radius:12px;padding:.8rem 1rem}
+.card{background:#252227;border-radius:12px;padding:.8rem 1rem}
 .card h3{margin:.1rem 0 .4rem;font-size:1rem}
-.card h3 a{color:#e8eef4}
+.card h3 a{color:#f7f6f7}
 .card .big{font-size:1.6rem;font-weight:600}
 canvas.spark{width:100%;height:64px}
-.q-VALID,.q-CALIBRATED{color:#39c2a7}.q-SUSPECT{color:#e6b455}.q-INVALID,.q-MISSING{color:#e26d5a}
+.q-VALID,.q-CALIBRATED{color:#d686a6}.q-SUSPECT{color:#e6b455}.q-INVALID,.q-MISSING{color:#e26d5a}
 
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 
 nav.mut a{margin-right:1rem}
-#langsw{float:right;display:inline-flex;border:1px solid #39c2a7;border-radius:8px;overflow:hidden}
-#langsw a{margin:0;padding:.1rem .5rem;color:#8aa0b4;font-size:.8rem}
-#langsw a:hover{text-decoration:none;background:#223140}
-#langsw strong{padding:.1rem .5rem;font-size:.8rem;background:#39c2a7;color:#0f1720}
+#langsw{float:right;display:inline-flex;border:1px solid #d686a6;border-radius:8px;overflow:hidden}
+#langsw a{margin:0;padding:.1rem .5rem;color:#a49da7;font-size:.8rem}
+#langsw a:hover{text-decoration:none;background:#36323a}
+#langsw strong{padding:.1rem .5rem;font-size:.8rem;background:#d686a6;color:#1e1c20}
 </style></head><body><main>
 <h1>{title}</h1><p class="mut">{subtitle}</p>
 <nav class="mut"><a href="/map">{map}</a><a href="/compare">{compare}</a><a href="/colocation">{coloc}</a><a href="/alerts">{alerts}</a><a href="/docs">{api}</a><a href="/v1/export-all.csv">{export}</a><span id="langsw">{langswitch}</span></nav>
@@ -677,7 +665,7 @@ document.querySelectorAll("canvas.spark").forEach(function(cv){
   var lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
   if (hi === lo) hi = lo + 1;
   var t0 = pts[0][0], t1 = pts[pts.length - 1][0] || (t0 + 1);
-  ctx.strokeStyle = "#39c2a7"; ctx.lineWidth = 1.5; ctx.beginPath();
+  ctx.strokeStyle = "#d686a6"; ctx.lineWidth = 1.5; ctx.beginPath();
   pts.forEach(function(p, i){
     var x = (p[0] - t0) / (t1 - t0) * W, y = H - 4 - (p[1] - lo) / (hi - lo) * (H - 8);
     if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
@@ -713,23 +701,23 @@ _NODE_PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 __REFRESH__<title>{title} — {nid}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
-.card{background:#182430;border-radius:12px;padding:.7rem .9rem}
+.card{background:#252227;border-radius:12px;padding:.7rem .9rem}
 .card .v{font-size:1.5rem;font-weight:600}
-.card .u{color:#8aa0b4;font-size:.8rem}
-.q-VALID,.q-CALIBRATED{color:#39c2a7}.q-SUSPECT{color:#e6b455}.q-INVALID,.q-MISSING{color:#e26d5a}
+.card .u{color:#a49da7;font-size:.8rem}
+.q-VALID,.q-CALIBRATED{color:#d686a6}.q-SUSPECT{color:#e6b455}.q-INVALID,.q-MISSING{color:#e26d5a}
 
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 
-canvas#chart{width:100%;height:220px;background:#182430;border-radius:12px}
+canvas#chart{width:100%;height:220px;background:#252227;border-radius:12px}
 </style></head><body><main>
 <p><a href="/">{back}</a></p>
 <h1>{title} — {nid}</h1>
@@ -756,7 +744,7 @@ var series = {series_json};
   if (t1 < t0) return;
   if (t1 === t0) t1 = t0 + 1;
   function x(ts){ return pad + (ts - t0) / (t1 - t0) * (W - 2 * pad); }
-  ctx.strokeStyle = "#223140"; ctx.beginPath(); ctx.moveTo(pad, H - pad); ctx.lineTo(W - pad, H - pad); ctx.stroke();
+  ctx.strokeStyle = "#36323a"; ctx.beginPath(); ctx.moveTo(pad, H - pad); ctx.lineTo(W - pad, H - pad); ctx.stroke();
   ctx.font = "11px system-ui";
   series.forEach(function(s){
     if (!s.pts.length) return;
@@ -771,7 +759,7 @@ var series = {series_json};
     leg.innerHTML += "<span style='margin-right:.8rem'>" + s.label + " [" + lo.toFixed(1) + ".." + hi.toFixed(1) + "]</span>";
   });
   function hhmm(ms){ var d = new Date(ms); return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); }
-  ctx.fillStyle = "#8aa0b4";
+  ctx.fillStyle = "#a49da7";
   ctx.fillText(hhmm(t0), pad, H - 8);
   var e = hhmm(t1);
   ctx.fillText(e, W - pad - ctx.measureText(e).width, H - 8);
@@ -809,20 +797,20 @@ _COLOC_PAGE = """<!DOCTYPE html>
 __REFRESH__
 <title>{title} — {h_coloc}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
-canvas#chart{width:100%;height:220px;background:#182430;border-radius:12px}
+canvas#chart{width:100%;height:220px;background:#252227;border-radius:12px}
 </style></head><body><main>
 <p><a href="/">{back}</a></p>
 <h1>{title} — {h_coloc}</h1>
@@ -846,7 +834,7 @@ var series = {series_json};
   series.forEach(function(s){ s.pts.forEach(function(p){ if (p[1] < glo) glo = p[1]; if (p[1] > ghi) ghi = p[1]; }); });
   if (ghi === glo) ghi = glo + 1;
   function y(v){ return H - pad - (v - glo) / (ghi - glo) * (H - 2 * pad); }
-  ctx.fillStyle = "#8aa0b4"; ctx.font = "11px system-ui";
+  ctx.fillStyle = "#a49da7"; ctx.font = "11px system-ui";
   ctx.fillText(glo.toFixed(1), 2, H - pad); ctx.fillText(ghi.toFixed(1), 2, pad + 4);
   series.forEach(function(s){
     if (!s.pts.length) return;
@@ -857,7 +845,7 @@ var series = {series_json};
     leg.innerHTML += "<span style='margin-right:.8rem'>" + s.label + "</span>";
   });
   function hhmm(ms){ var d = new Date(ms); return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); }
-  ctx.fillStyle = "#8aa0b4"; ctx.font = "11px system-ui";
+  ctx.fillStyle = "#a49da7"; ctx.font = "11px system-ui";
   ctx.fillText(hhmm(t0), pad, H - 8);
   var e = hhmm(t1);
   ctx.fillText(e, W - pad - ctx.measureText(e).width, H - 8);
@@ -876,22 +864,22 @@ _ALERTS_PAGE = """<!DOCTYPE html>
 __REFRESH__
 <title>{title} — {h_alerts}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
-form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.4rem;background:#182430;border-radius:12px;padding:.8rem}
-form.grid label{display:flex;flex-direction:column;font-size:.8rem;color:#8aa0b4}
-.ok{color:#39c2a7}.fail{color:#e26d5a}
+form.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.4rem;background:#252227;border-radius:12px;padding:.8rem}
+form.grid label{display:flex;flex-direction:column;font-size:.8rem;color:#a49da7}
+.ok{color:#d686a6}.fail{color:#e26d5a}
 </style></head><body><main>
 <p><a href="/">{back}</a></p>
 <h1>{title} — {h_alerts}</h1>
@@ -941,17 +929,17 @@ _REPORT_PAGE = """<!DOCTYPE html>
 __REFRESH__
 <title>{title} — {nid} — {h_report}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 @media print{body{background:#fff;color:#000}main{max-width:100%}table{background:#fff}th{background:#eee;color:#000}td{border-top:1px solid #ccc}a{color:#000}.noprint{display:none}h1{color:#000}h2{color:#333}.mut,.stat .u,.card .u,#langsw a,label{color:#445}button{border:1px solid #999;color:#000;background:#fff}}
@@ -980,24 +968,24 @@ __REFRESH__
 <style>{base}
 
 
-.empty{background:#182430;border-radius:12px;padding:1rem 1.2rem}
+.empty{background:#252227;border-radius:12px;padding:1rem 1.2rem}
 .warn{background:#3a2410;border-radius:6px;padding:.6rem .9rem;
       box-shadow:inset 0 0 0 1px #6b4a24;color:#f0c99a;font-size:.85rem;margin:.6rem 0}
-form{display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-end;background:#182430;
+form{display:flex;gap:.8rem;flex-wrap:wrap;align-items:flex-end;background:#252227;
      border-radius:12px;padding:.8rem 1rem;margin:.8rem 0}
-label{display:flex;flex-direction:column;gap:.2rem;font-size:.78rem;color:#8aa0b4}
-input,select,button{background:#0f1720;color:#e8eef4;border:1px solid #2b3b4d;
+label{display:flex;flex-direction:column;gap:.2rem;font-size:.78rem;color:#a49da7}
+input,select,button{background:#1e1c20;color:#f7f6f7;border:1px solid #48434b;
      border-radius:6px;padding:.35rem .5rem;font:inherit}
-button{background:#39c2a7;color:#06231d;border:0;cursor:pointer}
+button{background:#d686a6;color:#2b282d;border:0;cursor:pointer}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
-table{width:100%;border-collapse:collapse;background:#182430}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;
-   text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #2b3b4d}
+table{width:100%;border-collapse:collapse;background:#252227}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;
+   text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #48434b}
 tr.hot td{background:#2a1512}
 tr.hot td:first-child{box-shadow:inset 2px 0 0 #e2725b}
 .pill{display:inline-block;padding:.05rem .45rem;border-radius:99px;font-size:.72rem;
-      background:#39c2a7;color:#06231d}
+      background:#d686a6;color:#2b282d}
 </style></head><body><main>
 <p><a href="/">{back}</a> \u00b7 <a href="/map">{map}</a></p>
 <h1>{h_heat}</h1>
@@ -1020,8 +1008,8 @@ _MAP_PAGE = """<!DOCTYPE html>
 __REFRESH__
 <title>{title} — {h_map}</title>
 <style>{base}
-.empty{background:#182430;border-radius:12px;padding:1rem 1.2rem}
-svg{width:100%;height:auto;background:#182430;border-radius:12px}
+.empty{background:#252227;border-radius:12px;padding:1rem 1.2rem}
+svg{width:100%;height:auto;background:#252227;border-radius:12px}
 </style></head><body><main>
 <p><a href="/heat">{events}</a> · <a href="/">{back}</a></p>
 <h1>{title} — {h_map}</h1>
@@ -1039,9 +1027,9 @@ _TEMP_SCALE_HI = 40.0
 def _temp_color(value: float | None, lo: float = _TEMP_SCALE_LO,
                 hi: float = _TEMP_SCALE_HI) -> str:
     if value is None:
-        return "#8aa0b4"
+        return "#a49da7"
     if hi <= lo:
-        return "#8aa0b4"
+        return "#a49da7"
     t = (max(lo, min(hi, value)) - lo) / (hi - lo)
     r = int(124 + (224 - 124) * t)
     g = int(196 + (82 - 196) * t)
@@ -1057,19 +1045,19 @@ _EVENTS_PAGE = """<!DOCTYPE html>
 __REFRESH__
 <title>{title} — {nid} — {h_ev}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 
-input,select,button{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
-.empty{background:#182430;border-radius:12px;padding:1rem 1.2rem}
+input,select,button{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+.empty{background:#252227;border-radius:12px;padding:1rem 1.2rem}
 </style></head><body><main>
 <p><a href="/nodes/{nid}">{back_node}</a> · <a href="/heat">{events}</a> · <a href="/">{back}</a></p>
 <h1>{title} — {nid} — {h_ev}</h1>
@@ -1086,19 +1074,19 @@ _COMPARE_PAGE = """<!DOCTYPE html>
 __REFRESH__
 <title>{title} — {h_compare}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px;margin-bottom:.9rem}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}.stat .v{font-size:1.15rem}.card .big{font-size:1.3rem}canvas#chart{height:170px}}
-select,button,input{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+select,button,input{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 
 @media(max-width:640px){}
 
-canvas#chart{width:100%;height:220px;background:#182430;border-radius:12px}
-select,button{font:inherit;background:#223140;color:#e8eef4;border:1px solid #39c2a7;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
+canvas#chart{width:100%;height:220px;background:#252227;border-radius:12px}
+select,button{font:inherit;background:#36323a;color:#f7f6f7;border:1px solid #d686a6;border-radius:8px;padding:.3rem .6rem;margin:.15rem}
 </style></head><body><main>
 <p><a href="/">{back}</a></p>
 <h1>{title} — {h_compare}</h1>
@@ -1786,7 +1774,7 @@ def alerts_page(request: Request):
     return HTMLResponse(_with_legal(page, labels, code))
 
 
-_COLOC_COLORS = ["#39c2a7", "#7cc4ff", "#e6b455", "#e26d5a",
+_COLOC_COLORS = ["#d686a6", "#ebbfd1", "#e6b455", "#e26d5a",
                  "#b48be0", "#7de08a", "#e08ab4", "#8ad6e0"]
 
 
@@ -2141,9 +2129,9 @@ def map_page(request: Request, hours: int = 24, variable: str = ""):
                 label = f"{tick:.4g}"
                 ticks += (f"<line x1=\"{tx:.1f}\" y1=\"{ramp_y + ramp_h}\""
                           f" x2=\"{tx:.1f}\" y2=\"{ramp_y + ramp_h + 4}\""
-                          f" stroke=\"#8aa0b4\" stroke-width=\"1\"/>"
+                          f" stroke=\"#a49da7\" stroke-width=\"1\"/>"
                           f"<text x=\"{tx:.1f}\" y=\"{ramp_y + ramp_h + 16}\""
-                          f" fill=\"#8aa0b4\" font-size=\"10\" text-anchor=\"middle\">"
+                          f" fill=\"#a49da7\" font-size=\"10\" text-anchor=\"middle\">"
                           f"{html.escape(label)}{html.escape(chan_unit)}</text>")
             outside = ""
             if tmax < chan_lo or tmin > chan_hi:
@@ -2152,10 +2140,10 @@ def map_page(request: Request, hours: int = 24, variable: str = ""):
                            f"{html.escape(labels['map_outside_scale'])}</text>")
             legend_svg = (
                 f"<rect x=\"{pad - 8}\" y=\"{ramp_y - 15}\" width=\"{ramp_w + 16}\""
-                f" height=\"{ramp_h + 34}\" fill=\"#0f1720\" opacity=\"0.75\""
+                f" height=\"{ramp_h + 34}\" fill=\"#1e1c20\" opacity=\"0.75\""
                 f" rx=\"4\"/>"
                 + ramp + ticks + outside +
-                f"<text x=\"{pad - 8}\" y=\"{ramp_y - 4}\" fill=\"#8aa0b4\""
+                f"<text x=\"{pad - 8}\" y=\"{ramp_y - 4}\" fill=\"#a49da7\""
                 f" font-size=\"10\">{html.escape(variables.label_for(channel, code))}"
                 f" ({html.escape(chan_unit)}) \u00b7"
                 f" {html.escape(labels['map_colour_fixed'])}</text>")
@@ -2185,11 +2173,11 @@ def map_page(request: Request, hours: int = 24, variable: str = ""):
             # legend entry and would imply the hue means something it does not.
             fill = 'fill="none"' if stale else f'fill="{_temp_color(t, chan_lo, chan_hi)}"'
             dash = ('stroke-dasharray="4 3"' if stale else "")
-            label_fill = "#8aa0b4" if stale else "#e8eef4"
+            label_fill = "#a49da7" if stale else "#f7f6f7"
             circles.append(
                 f"<a href=\"/nodes/{html.escape(n['node_id'])}\">"
                 f"<circle cx=\"{x:.0f}\" cy=\"{y:.0f}\" r=\"16\" {fill}"
-                f" stroke=\"{'#d98b3a' if stale else '#0f1720'}\""
+                f" stroke=\"{'#d98b3a' if stale else '#1e1c20'}\""
                 f" stroke-width=\"2\" {dash}>"
                 f"<title>{html.escape(n['node_id'])}: {ttxt} - "
                 f"{html.escape(when)}</title></circle>"
@@ -2199,11 +2187,11 @@ def map_page(request: Request, hours: int = 24, variable: str = ""):
 
         labels_svg = "".join(
             f"<text x=\"{x:.0f}\" y=\"{y - 24:.0f}\" text-anchor=\"middle\""
-            f" fill=\"#8aa0b4\" font-size=\"12\">{html.escape(sid)}</text>"
+            f" fill=\"#a49da7\" font-size=\"12\">{html.escape(sid)}</text>"
             for sid, (x, y) in site_xy.items())
         links = " ".join(
             f"<a href=\"/map?hours={h}&lang={code}\""
-            f"{' style=\"color:#39c2a7;font-weight:600\"' if h == hours else ''}>"
+            f"{' style=\"color:#d686a6;font-weight:600\"' if h == hours else ''}>"
             f"{labels['map_window']}: {h}h</a>"
             for h in (1, 6, 24, 72, 168))
         body = (f"<p class=\"mut\">{links}</p>"
@@ -2440,7 +2428,7 @@ def compare_page(request: Request, a: str | None = None,
     ctx.stroke();
   });
   function hhmm(ms){ var d = new Date(ms); return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); }
-  ctx.fillStyle = "#8aa0b4"; ctx.font = "11px system-ui";
+  ctx.fillStyle = "#a49da7"; ctx.font = "11px system-ui";
   ctx.fillText(hhmm(t0), pad, H - 8);
   var e = hhmm(t1);
   ctx.fillText(e, W - pad - ctx.measureText(e).width, H - 8);
@@ -2471,15 +2459,15 @@ _SYSTEM_PAGE = """<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 __REFRESH__<title>{title} — {h_sys}</title>
 <style>{base}
-table{width:100%;border-collapse:collapse;background:#182430;border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;background:#252227;border-radius:12px;overflow:hidden}
 .tbl{overflow-x:auto;border-radius:12px}
 .tbl table{white-space:nowrap}
-th{background:#223140;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#8aa0b4}
-td{padding:.55rem .8rem;border-top:1px solid #223140}
+th{background:#36323a;text-align:left;padding:.55rem .8rem;font-size:.75rem;text-transform:uppercase;color:#a49da7}
+td{padding:.55rem .8rem;border-top:1px solid #36323a}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.6rem}
-.card{background:#182430;border-radius:12px;padding:.7rem .9rem}
+.card{background:#252227;border-radius:12px;padding:.7rem .9rem}
 .card .v{font-size:1.4rem;font-weight:600}
-.card .u{color:#8aa0b4;font-size:.8rem}
+.card .u{color:#a49da7;font-size:.8rem}
 
 .skip{display:none}
 @media(max-width:640px){main{padding:.6rem}th,td{padding:.4rem .45rem;font-size:.82rem}}

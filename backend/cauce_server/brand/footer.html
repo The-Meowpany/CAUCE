@@ -1,0 +1,56 @@
+<!-- The Meowpany footer. Copy this into the app's layout, keep the classes, change only the texts
+     and links. Columns: one to four. The newsletter band is optional: delete it if the app has no
+     list. Needs tokens.css, footer.css and footer.js (folds the columns on phones). The logo path
+     is relative to where the kit was copied (node brand/sync.mjs puts it in <app>/brand/). -->
+<footer class="mp-footer">
+  <div class="wrap grid">
+    <div class="brand">
+      <a class="home" href="https://meowpany.us.ci/" aria-label="The Meowpany">
+        <img src="/brand/logo/wordmark.svg" alt="The Meowpany" height="25" style="height:25px;width:auto" />
+      </a>
+      <p class="blurb">Estudio de ingeniería de software. Sitios, apps y sistemas a medida, con alcance y precio por escrito.</p>
+      <div class="contact">
+        <p class="meta">Uruguay · Trabajo remoto · Español e inglés</p>
+        <a class="email" href="mailto:themeowpany+contacto@gmail.com">themeowpany+contacto@gmail.com</a>
+        <p class="reply">Le respondemos en menos de un día hábil.</p>
+      </div>
+    </div>
+
+    <details class="col" data-foot-column open>
+      <summary><h2>Producto</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav aria-label="Producto">
+        <ul>
+          <li><a href="#">Enlace</a></li>
+          <li><a href="#">Enlace</a></li>
+        </ul>
+      </nav>
+    </details>
+
+    <details class="col" data-foot-column open>
+      <summary><h2>The Meowpany</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <nav aria-label="The Meowpany">
+        <ul>
+          <li><a href="https://meowpany.us.ci/">Sitio web</a></li>
+          <li><a href="https://meowpany.us.ci/nosotros/">Nosotros</a></li>
+          <li><a href="https://meowpany.us.ci/contacto/">Contacto</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+
+  <div class="wrap legal">
+    <div class="copy">
+      <p class="cookies">Sin cookies de seguimiento</p>
+    </div>
+    <div class="end">
+      <nav aria-label="Legal">
+        <a href="https://meowpany.us.ci/privacidad/">Privacidad</a>
+        <a href="https://meowpany.us.ci/terminos/">Términos</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="mp-made-by">
+    <p>Cuidadosamente desarrollado por humanos en <a href="https://meowpany.us.ci/">The Meowpany</a></p>
+  </div>
+</footer>

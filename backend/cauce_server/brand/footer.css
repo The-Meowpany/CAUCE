@@ -1,0 +1,178 @@
+/* The Meowpany footer: one model for every Meowpany app. A dark band with a brand line on top,
+   the logo, blurb and contact in the first column, up to four link columns that fold on phones,
+   an optional newsletter band, the legal row and the studio signature strip ("Hecho con amor por
+   The Meowpany"). Markup: brand/footer.html. meowpany-web renders the same classes from
+   src/components/Footer.astro and MadeBy.astro. Needs tokens.css. */
+
+.mp-footer {
+  background: var(--surface-dark); color: #c9c3cb;
+  position: relative;
+  padding: clamp(3rem, 6vw, 4.5rem) 0 0;
+}
+/* A short brand line where the footer begins, so it does not start as one more grey block. */
+.mp-footer::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: linear-gradient(90deg, var(--brand), color-mix(in srgb, var(--brand) 40%, transparent) 35%, transparent 72%); }
+.mp-footer .grid { display: grid; grid-template-columns: 1.7fr repeat(4, minmax(0, 1fr)); gap: clamp(1.75rem, 3vw, 2.5rem); align-items: start; }
+.mp-footer .home { display: inline-flex; text-decoration: none; }
+
+.mp-footer .brand .blurb { max-width: 34ch; margin: 1.1rem 0 0; color: #b8b0ba; font-size: 0.92rem; line-height: 1.65; }
+.mp-footer .brand .contact { display: grid; gap: 0.3rem; margin-top: 0.9rem; }
+.mp-footer .brand .meta { display: flex; align-items: center; gap: 0.4rem; margin: 0; color: #9a939c; font-size: 0.78rem; letter-spacing: 0.02em; }
+.mp-footer .brand .meta svg { flex: none; width: 14px; height: 14px; }
+.mp-footer .email, .mp-footer .phone {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  min-height: 36px;
+  color: #f3f0f2; font-size: 0.9rem; font-weight: 600; text-decoration: none;
+  transition: color 160ms var(--ease);
+}
+.mp-footer .email svg, .mp-footer .phone svg { width: 15px; height: 15px; color: #b8b0ba; flex: none; transition: color 160ms var(--ease), transform 260ms var(--ease); }
+.mp-footer .email:hover, .mp-footer .phone:hover { color: #ffffff; }
+.mp-footer .email:hover svg, .mp-footer .phone:hover svg { color: var(--brand); transform: rotate(-12deg) scale(1.15); }
+.mp-footer .phone .tag { margin-left: 0.15rem; color: #9a939c; font-size: 0.76rem; font-weight: 500; letter-spacing: 0.02em; }
+.mp-footer .phone:hover .tag { color: #b8b0ba; }
+.mp-footer .brand .reply { display: flex; align-items: center; gap: 0.4rem; margin: 0.55rem 0 0; color: #b6879c; font-size: 0.78rem; }
+.mp-footer .brand .reply svg { flex: none; width: 14px; height: 14px; }
+
+.mp-footer h2 {
+  margin: 0.15rem 0 0.95rem; color: #a49da7;
+  font-size: 0.78rem; font-weight: 650; text-transform: uppercase; letter-spacing: 0.08em;
+}
+/* The column title toggles its list on phones; from the tablet width up it is a plain heading. */
+.mp-footer .col > summary { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin: 0 0 0.95rem; list-style: none; cursor: default; }
+.mp-footer .col > summary::-webkit-details-marker { display: none; }
+.mp-footer .col > summary h2 { margin: 0; }
+.mp-footer .col > summary svg { display: none; }
+/* A short brand rule, so the column titles read as one set and not as four stray labels. */
+.mp-footer h2::after { content: ""; display: block; width: 26px; height: 2px; margin-top: 0.6rem; background: linear-gradient(90deg, var(--brand), transparent); opacity: 0.75; }
+.mp-footer ul { display: grid; gap: 0.1rem; list-style: none; margin: 0; padding: 0; }
+.mp-footer ul a {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0.2rem 0;
+  color: #cfc8d2; font-size: 0.9rem; line-height: 1.4; text-decoration: none;
+  transition: color 160ms var(--ease);
+}
+/* A brand bar grows in front of the link and pushes the label, instead of an underline. */
+.mp-footer ul a::before {
+  content: ""; flex: none; width: 0; height: 2px; margin-right: 0; border-radius: 2px;
+  background: var(--brand);
+  transition: width 220ms var(--ease), margin-right 220ms var(--ease);
+}
+.mp-footer ul a:hover { color: #ffffff; }
+.mp-footer ul a:hover::before, .mp-footer ul a:focus-visible::before { width: 14px; margin-right: 0.5rem; }
+.mp-footer ul a.ext svg { width: 11px; height: 11px; margin-left: 0.1rem; opacity: 0.5; }
+.mp-footer ul a.ext:hover svg { opacity: 1; }
+.mp-footer a:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 2px; }
+
+/* The newsletter belongs across the full width: inside the brand column it made that column
+   twice as tall as the others and left the links hanging. */
+.mp-footer .band {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 1.25rem 3rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 2.4vw, 1.85rem) clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid #2e2a31; border-radius: 18px;
+  background: #1b181d;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%);
+}
+.mp-footer .band-copy { max-width: 42ch; }
+.mp-footer .band-title { margin: 0 0 0.3rem; color: #f3f0f2; font-size: 1rem; font-weight: 650; }
+.mp-footer .band-text { margin: 0; color: #9a939c; font-size: 0.86rem; line-height: 1.5; }
+.mp-footer .subscribe { width: min(100%, 25rem); }
+.mp-footer .subscribe .row { display: flex; gap: 0.5rem; }
+.mp-footer .subscribe input[type="email"] { flex: 1; min-width: 0; min-height: 42px; padding: 0.5rem 0.8rem; border-radius: 10px; border: 1px solid #3a353c; background: #221f24; color: #f3f0f2; font: inherit; font-size: 0.9rem; }
+.mp-footer .subscribe input[type="email"]:focus { outline: none; border-color: var(--brand); }
+.mp-footer .subscribe .status { margin: 0.45rem 0 0; font-size: 0.82rem; color: #c9c3cb; }
+.mp-footer .subscribe .status:empty { display: none; }
+.mp-footer .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.mp-footer .hidden-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.mp-footer .legal {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 0.65rem 2rem;
+  margin-top: clamp(1.5rem, 3vw, 2rem); padding-top: 1.25rem;
+  border-top: 1px solid #2b272e;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+  color: #9a939c; font-size: 0.82rem;
+}
+.mp-footer .legal p { margin: 0; }
+.mp-footer .legal .copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; }
+/* A claim worth showing as a badge, not as one more line of small print. */
+.mp-footer .legal .cookies { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.22rem 0.65rem 0.22rem 0.5rem; border: 1px solid #3a353c; border-radius: 999px; color: #b8b0ba; font-size: 0.76rem; }
+.mp-footer .legal .cookies svg { flex: none; width: 14px; height: 14px; color: #8f8792; }
+.mp-footer .legal .end { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-left: auto; }
+.mp-footer .legal nav { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+.mp-footer .legal a { display: inline-flex; align-items: center; min-height: 34px; color: #b8b0ba; text-decoration: none; transition: color 160ms var(--ease); }
+/* A brand dot pops in beside the link. */
+.mp-footer .legal a::before {
+  content: ""; flex: none; width: 5px; height: 5px; margin-right: 0; border-radius: 50%;
+  background: var(--brand); transform: scale(0);
+  transition: transform 220ms var(--ease), margin-right 220ms var(--ease);
+}
+.mp-footer .legal a:hover { color: #ffffff; }
+.mp-footer .legal a:hover::before, .mp-footer .legal a:focus-visible::before { transform: scale(1); margin-right: 0.4rem; }
+
+/* Tablet landscape still fits four columns of links; from there down, the brand takes the full
+   width and the links sit in two rows of two, so nothing is squeezed into a narrow column. */
+@media (max-width: 1200px) {
+  .mp-footer .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .mp-footer .brand { grid-column: 1 / -1; }
+  .mp-footer .brand .blurb { max-width: 62ch; }
+  /* With the whole width, the place, the address and the reply time share one line. */
+  .mp-footer .brand .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; }
+  .mp-footer .brand .reply { margin-top: 0.4rem; }
+  /* The legal line wraps here anyway: spread its two parts instead of leaving them adrift. */
+  .mp-footer .legal .end { width: 100%; margin-left: 0; justify-content: space-between; }
+}
+@media (max-width: 860px) {
+  .mp-footer .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1.5rem; }
+  .mp-footer ul a { min-height: 38px; }
+}
+@media (max-width: 760px) {
+  .mp-footer .band { flex-direction: column; align-items: stretch; }
+  .mp-footer .band-copy { max-width: none; }
+  .mp-footer .subscribe { width: 100%; }
+}
+@media (max-width: 640px) {
+  /* One column, so each list becomes a row that opens on tap. */
+  .mp-footer .grid { grid-template-columns: 1fr; gap: 0.35rem; }
+  .mp-footer .brand { margin-bottom: 0.9rem; }
+  .mp-footer .col > summary {
+    min-height: 48px; margin: 0; padding: 0.35rem 0; cursor: pointer;
+    border-top: 1px solid #2b272e;
+  }
+  .mp-footer .col > summary svg { display: block; width: 18px; height: 18px; color: #8f8792; transition: transform 200ms var(--ease); }
+  .mp-footer .col[open] > summary svg { transform: rotate(180deg); }
+  .mp-footer .col[open] > summary { margin-bottom: 0.4rem; }
+  .mp-footer .col nav { padding-bottom: 0.6rem; }
+  /* In two narrow columns the arrow no longer fits beside the label and would sit alone on its
+     own line; the labels already say where the link goes. */
+  .mp-footer ul a.ext svg { display: none; }
+  .mp-footer .subscribe .row { flex-direction: column; gap: 0.6rem; }
+  .mp-footer .subscribe input[type="email"] { min-height: 48px; padding: 0.65rem 0.9rem; font-size: 1rem; }
+  .mp-footer .legal { flex-direction: row; flex-wrap: wrap; align-items: center; text-align: left; gap: 0.5rem 1rem; }
+  .mp-footer .legal .copy { justify-content: flex-start; width: auto; }
+  .mp-footer .legal .end { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 0.5rem 0.75rem; width: auto; margin-left: 0; }
+  .mp-footer .legal a { display: inline-flex; align-items: center; min-height: 40px; }
+}
+@media (max-width: 400px) {
+  .mp-footer ul a { font-size: 0.88rem; }
+  .mp-footer h2 { font-size: 0.74rem; letter-spacing: 0.06em; }
+}
+
+/* The studio's signature, the last line of every site we build: full width, centred, on its own strip. */
+.mp-made-by {
+  border-top: 1px solid rgb(255 255 255 / 8%);
+  background: rgb(0 0 0 / 12%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 3%);
+  padding: 1.1rem 1.25rem;
+  text-align: center;
+}
+.mp-made-by p { margin: 0; color: #a49da7; font-size: 0.86rem; letter-spacing: 0.01em; }
+/* On hover the brand colour sweeps across the name from left to right. */
+.mp-made-by a {
+  font-weight: 600; text-decoration: none;
+  color: transparent; -webkit-background-clip: text; background-clip: text;
+  background-image: linear-gradient(90deg, var(--brand, #ca678e) 50%, #d6cfd8 50%);
+  background-size: 200% 100%; background-position: 100% 0;
+  transition: background-position 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mp-made-by a:hover, .mp-made-by a:focus-visible { background-position: 0 0; }
+.mp-made-by a:focus-visible { outline: 2px solid var(--brand, currentColor); outline-offset: 3px; border-radius: 2px; }

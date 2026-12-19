@@ -9,10 +9,10 @@ const char kIndexHtml[] = R"rawliteral(<!DOCTYPE html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CAUCE</title>
 <style>
-:root{--bg:#0f1720;--card:#182430;--tx:#e8eef4;--mut:#8aa0b4;--ac:#39c2a7;--warn:#e6b455;--bad:#e26d5a}
+:root{--bg:#1e1c20;--card:#252227;--tx:#f7f6f7;--mut:#a49da7;--ac:#d686a6;--warn:#e6b455;--bad:#e26d5a}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{display:flex;align-items:baseline;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid #223140;position:sticky;top:0;background:var(--bg)}
+header{display:flex;align-items:baseline;gap:.5rem;padding:.8rem 1rem;border-bottom:1px solid #36323a;position:sticky;top:0;background:var(--bg)}
 header h1{font-size:1.05rem;margin:0;letter-spacing:.12em;color:var(--ac)}
 #nodeid{color:var(--mut);font-size:.9rem}
 .pill{margin-left:auto;font-size:.78rem;padding:.15rem .6rem;border-radius:999px;border:1px solid var(--mut);color:var(--mut)}
@@ -30,13 +30,13 @@ section{margin-top:1.2rem}
 .box{background:var(--card);border-radius:14px;padding:.85rem 1rem}
 canvas{width:100%;height:auto;display:block}
 nav{display:flex;gap:.4rem;margin-top:.5rem;flex-wrap:wrap}
-button,a.btn{background:#223140;border:0;color:var(--tx);padding:.35rem .8rem;border-radius:8px;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
-button.on{background:var(--ac);color:#06251f;font-weight:600}
+button,a.btn{background:#36323a;border:0;color:var(--tx);padding:.35rem .8rem;border-radius:8px;font-size:.85rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.on{background:var(--ac);color:#2b282d;font-weight:600}
 details{background:var(--card);border-radius:14px;padding:.6rem 1rem;margin-top:1.2rem}
 summary{cursor:pointer;color:var(--mut)}
 pre{overflow:auto;font-size:.78rem;color:var(--mut)}
 form label{display:block;margin-top:.6rem;font-size:.85rem;color:var(--mut)}
-input{width:100%;padding:.5rem;border-radius:8px;border:1px solid #31465a;background:#0f1720;color:var(--tx);font-size:1rem}
+input{width:100%;padding:.5rem;border-radius:8px;border:1px solid #48434b;background:#1e1c20;color:var(--tx);font-size:1rem}
 #cfgmsg{margin-left:.6rem;font-size:.85rem}
 .err{color:var(--bad)} .okc{color:var(--ac)}
 footer{text-align:center;color:var(--mut);font-size:.75rem;padding:1.2rem 0}
@@ -144,14 +144,14 @@ function drawChart(pts){
  let y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);
  if(y1-y0<0.5){const m=(y1+y0)/2;y0=m-0.5;y1=m+0.5}
  const pad=34,W=cv.width-pad-8,H=cv.height-24,X=i=>pad+(W-pad-8)*i/(pts.length-1),Y=v=>8+H*(1-(v-y0)/(y1-y0));
- ctx.strokeStyle="#31465a";ctx.beginPath();ctx.moveTo(pad,8);ctx.lineTo(pad,8+H);ctx.lineTo(W,8+H);ctx.stroke();
- ctx.fillStyle="#8aa0b4";ctx.font="11px system-ui";
+ ctx.strokeStyle="#48434b";ctx.beginPath();ctx.moveTo(pad,8);ctx.lineTo(pad,8+H);ctx.lineTo(W,8+H);ctx.stroke();
+ ctx.fillStyle="#a49da7";ctx.font="11px system-ui";
  ctx.fillText(y1.toFixed(1),2,Y(y1)+4);ctx.fillText(y0.toFixed(1),2,Y(y0)+4);
  const t0=new Date(xs[0]),t1=new Date(xs[xs.length-1]);
  ctx.fillText(t0.toISOString().slice(5,16).replace("T"," "),pad,cv.height-6);
  const lbl=t1.toISOString().slice(5,16).replace("T"," ");
  ctx.fillText(lbl,W-ctx.measureText(lbl).width,cv.height-6);
- ctx.strokeStyle="#39c2a7";ctx.lineWidth=1.6;ctx.beginPath();
+ ctx.strokeStyle="#d686a6";ctx.lineWidth=1.6;ctx.beginPath();
  pts.forEach((p,i)=>{i?ctx.lineTo(X(i),Y(p.v)):ctx.moveTo(X(i),Y(p.v))});
  ctx.stroke();
  const last=pts[pts.length-1];

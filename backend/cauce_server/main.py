@@ -1,7 +1,9 @@
 import time
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
 
 from . import db
 from .alerts import router as alerts_router
@@ -104,6 +106,9 @@ async def harden_api_responses(request: Request, call_next):
     return response
 
 
+# The Meowpany kit (fonts, tokens, footer, logos): served by the central itself, so the dashboard
+# looks the same with no internet. Public on purpose: it holds nothing but the studio's look.
+app.mount("/brand", StaticFiles(directory=Path(__file__).parent / "brand"), name="brand")
 app.include_router(router)
 app.include_router(alerts_router)
 app.include_router(evaluation_router)

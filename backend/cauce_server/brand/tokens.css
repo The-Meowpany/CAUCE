@@ -1,0 +1,80 @@
+/* The Meowpany design tokens: the one palette, type and shape every Meowpany app shares.
+   Hood pink #CA678E, charcoal #433F45 and warm grey #D9D9D9 come from the logo; Inter carries the
+   text and Fira Sans the headings and figures. Pink marks what matters; charcoal carries the text.
+   Light is the default; data-theme="dark" on <html> switches to the dark palette (brand/theme.js
+   sets it before the first paint from the visitor's choice). Change a value here, then run
+   `node brand/sync.mjs <app folder>` for every app. */
+
+:root {
+  /* Core's scales */
+  --pink-50: #fbf1f5; --pink-100: #f5dfe8; --pink-200: #ebbfd1; --pink-400: #d686a6; --pink-500: #ca678e;
+  --pink-600: #b04f76; --pink-700: #8f3d5f;
+  --char-900: #2b282d; --char-800: #433f45; --char-600: #6b666e; --char-400: #9a959d;
+  --grey-50: #f7f6f7; --grey-100: #efedef; --grey-200: #e4e1e4; --grey-300: #d9d9d9;
+
+  --brand: var(--pink-500);
+  --primary: var(--pink-600); /* AA on white for text and buttons */
+  --primary-hover: var(--pink-700);
+  --primary-ink: #ffffff;
+  --button: var(--pink-600);
+  --button-hover: var(--pink-700);
+  --button-glow: rgb(176 79 118 / 45%);
+  --glow: rgb(202 103 142 / 13%);
+  --selection: var(--pink-100);
+  --brand-soft: var(--pink-50);
+  --brand-ink: var(--pink-700); /* text on --brand-soft */
+  --brand-line: var(--pink-200);
+  --charcoal: var(--char-800);
+  --ink: var(--char-900);
+  --ink-2: var(--char-800);
+  --muted: var(--char-600);
+  --bg: #ffffff;
+  --soft: var(--grey-50);
+  --line: var(--grey-200);
+  --line-strong: var(--grey-300);
+  --surface-dark: var(--char-900);
+  --ok: #1f7a4d;
+  --error: #b3261e;
+  --warn: #a85c32; /* overdue, grace period: SiteDock and CAUCE states */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgb(43 40 45 / 6%);
+  --shadow: 0 1px 3px rgb(43 40 45 / 6%), 0 8px 24px -12px rgb(43 40 45 / 16%);
+  --shadow-lg: 0 24px 60px -20px rgb(43 40 45 / 35%);
+  --font: "Inter Variable", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fira Sans", "Inter Variable", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+  --max: 1180px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+/* Dark mode uses a clean, premium palette: white tones on deep charcoal instead of dusty rose.
+   Buttons are light with dark ink, and accent marks stay subtle, not pink. */
+:root[data-theme="dark"] {
+  --brand: #ffffff;
+  --primary: #ffffff;
+  --primary-hover: #ffffff;
+  --primary-ink: #111013;
+  --button: #f5f4f5;
+  --button-hover: #fbfafa;
+  --button-glow: rgb(255 255 255 / 14%);
+  --glow: rgb(40 44 49 / 14%);
+  --selection: rgb(255 255 255 / 22%);
+  --brand-soft: rgb(255 255 255 / 14%);
+  --brand-ink: #ffffff;
+  --brand-line: rgb(255 255 255 / 32%);
+  --ink: #f7f6f7;
+  --ink-2: #d7d4db;
+  --muted: #9a959d;
+  --bg: #1e1c20;
+  --soft: #252227;
+  --line: #36323a;
+  --line-strong: #48434b;
+  --surface-dark: #161417;
+  --ok: #5cc28c;
+  --error: #c1463e;
+  --warn: #d9925f;
+  --shadow: 0 1px 3px rgb(0 0 0 / 32%), 0 8px 24px -12px rgb(0 0 0 / 54%);
+  color-scheme: dark;
+}
