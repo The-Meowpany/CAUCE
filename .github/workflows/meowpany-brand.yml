@@ -1,0 +1,19 @@
+# Keeps the Meowpany kit in backend/cauce_server/brand current: each Monday it compares the copy with
+# meowpany-web/brand and opens a pull request when the look changed. No one has to remember it.
+# Guide: https://github.com/The-Meowpany/meowpany-web/blob/master/brand/GUIA.md
+name: meowpany-brand
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    uses: The-Meowpany/meowpany-web/.github/workflows/brand-sync.yml@master
+    with:
+      path: backend/cauce_server/brand
